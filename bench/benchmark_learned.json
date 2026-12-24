@@ -338,5 +338,1914 @@
    }
   }
  ],
- "error_sweep": null
+ "error_sweep": {
+  "e_list": [
+   -0.3,
+   -0.15,
+   0.0,
+   0.15,
+   0.3
+  ],
+  "scr_rel_err": 0.3,
+  "note": "Off-grid guard SCR uses the cell corner bound, which is not proven sound.",
+  "by_e": {
+   "-0.30": {
+    "e": -0.3,
+    "scr_rel_err": 0.3,
+    "summary": {
+     "learned": {
+      "fails": 1,
+      "no_certified_setting": 0,
+      "mean_H": 0.5
+     },
+     "learned_guarded": {
+      "fails": 0,
+      "no_certified_setting": 3,
+      "mean_H": 3.0,
+      "off_grid_failures": 0,
+      "on_grid_failures": 0,
+      "settings_admitted_with_off_grid_scr": 2,
+      "settings_admitted_with_on_grid_scr": 0,
+      "guard_scr_outside_table_count": 3
+     }
+    },
+    "rows": [
+     {
+      "SCR": 1.5,
+      "scr_est": 1.0499999999999998,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 0.73499995470047,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": false,
+       "failed_sags": [
+        0.05
+       ]
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 2.0,
+      "scr_est": 1.4,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 0.9799999594688416,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 3.0,
+      "scr_est": 2.0999999999999996,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.46999990940094,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 5.0,
+      "scr_est": 3.5,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 2.450000047683716,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 4.0,
+       "D": 5.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 10.0,
+      "scr_est": 7.0,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 4.900000095367432,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 2.0,
+       "D": 20.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     }
+    ]
+   },
+   "-0.15": {
+    "e": -0.15,
+    "scr_rel_err": 0.3,
+    "summary": {
+     "learned": {
+      "fails": 1,
+      "no_certified_setting": 0,
+      "mean_H": 0.5
+     },
+     "learned_guarded": {
+      "fails": 0,
+      "no_certified_setting": 3,
+      "mean_H": 2.5,
+      "off_grid_failures": 0,
+      "on_grid_failures": 0,
+      "settings_admitted_with_off_grid_scr": 2,
+      "settings_admitted_with_on_grid_scr": 0,
+      "guard_scr_outside_table_count": 2
+     }
+    },
+    "rows": [
+     {
+      "SCR": 1.5,
+      "scr_est": 1.275,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 0.8924999833106995,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": false,
+       "failed_sags": [
+        0.05
+       ]
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 2.0,
+      "scr_est": 1.7,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.190000057220459,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 3.0,
+      "scr_est": 2.55,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.784999966621399,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 5.0,
+      "scr_est": 4.25,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 2.9749999046325684,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 4.0,
+       "D": 5.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 10.0,
+      "scr_est": 8.5,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 5.949999809265137,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 1.0,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     }
+    ]
+   },
+   "+0.00": {
+    "e": 0.0,
+    "scr_rel_err": 0.3,
+    "summary": {
+     "learned": {
+      "fails": 1,
+      "no_certified_setting": 0,
+      "mean_H": 0.5
+     },
+     "learned_guarded": {
+      "fails": 0,
+      "no_certified_setting": 2,
+      "mean_H": 2.3333333333333335,
+      "off_grid_failures": 0,
+      "on_grid_failures": 0,
+      "settings_admitted_with_off_grid_scr": 3,
+      "settings_admitted_with_on_grid_scr": 0,
+      "guard_scr_outside_table_count": 2
+     }
+    },
+    "rows": [
+     {
+      "SCR": 1.5,
+      "scr_est": 1.5,
+      "scr_est_on_grid": true,
+      "guard_scr_eval": 1.0499999523162842,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": false,
+       "failed_sags": [
+        0.05
+       ]
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 2.0,
+      "scr_est": 2.0,
+      "scr_est_on_grid": true,
+      "guard_scr_eval": 1.399999976158142,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 3.0,
+      "scr_est": 3.0,
+      "scr_est_on_grid": true,
+      "guard_scr_eval": 2.0999999046325684,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 4.0,
+       "D": 5.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 5.0,
+      "scr_est": 5.0,
+      "scr_est_on_grid": true,
+      "guard_scr_eval": 3.5,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 2.0,
+       "D": 20.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 10.0,
+      "scr_est": 10.0,
+      "scr_est_on_grid": true,
+      "guard_scr_eval": 7.0,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 1.0,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     }
+    ]
+   },
+   "+0.15": {
+    "e": 0.15,
+    "scr_rel_err": 0.3,
+    "summary": {
+     "learned": {
+      "fails": 1,
+      "no_certified_setting": 0,
+      "mean_H": 0.5
+     },
+     "learned_guarded": {
+      "fails": 0,
+      "no_certified_setting": 2,
+      "mean_H": 2.3333333333333335,
+      "off_grid_failures": 0,
+      "on_grid_failures": 0,
+      "settings_admitted_with_off_grid_scr": 3,
+      "settings_admitted_with_on_grid_scr": 0,
+      "guard_scr_outside_table_count": 1
+     }
+    },
+    "rows": [
+     {
+      "SCR": 1.5,
+      "scr_est": 1.7249999999999999,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.2074999809265137,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": false,
+       "failed_sags": [
+        0.05
+       ]
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 2.0,
+      "scr_est": 2.3,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.6099998950958252,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 3.0,
+      "scr_est": 3.4499999999999997,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 2.4149999618530273,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 4.0,
+       "D": 5.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 5.0,
+      "scr_est": 5.75,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 4.025000095367432,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 2.0,
+       "D": 20.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 10.0,
+      "scr_est": 11.5,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 8.050000190734863,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 1.0,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     }
+    ]
+   },
+   "+0.30": {
+    "e": 0.3,
+    "scr_rel_err": 0.3,
+    "summary": {
+     "learned": {
+      "fails": 1,
+      "no_certified_setting": 0,
+      "mean_H": 0.5
+     },
+     "learned_guarded": {
+      "fails": 0,
+      "no_certified_setting": 2,
+      "mean_H": 2.3333333333333335,
+      "off_grid_failures": 0,
+      "on_grid_failures": 0,
+      "settings_admitted_with_off_grid_scr": 3,
+      "settings_admitted_with_on_grid_scr": 0,
+      "guard_scr_outside_table_count": 1
+     }
+    },
+    "rows": [
+     {
+      "SCR": 1.5,
+      "scr_est": 1.9500000000000002,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.3650000095367432,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": true,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": false,
+       "failed_sags": [
+        0.05
+       ]
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": true
+      }
+     },
+     {
+      "SCR": 2.0,
+      "scr_est": 2.6,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 1.8199999332427979,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": null,
+       "D": null,
+       "rides_all": null,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ],
+        [
+         4.0,
+         5.0
+        ],
+        [
+         4.0,
+         10.0
+        ],
+        [
+         4.0,
+         20.0
+        ],
+        [
+         4.0,
+         40.0
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         8.0,
+         10.0
+        ],
+        [
+         8.0,
+         20.0
+        ],
+        [
+         8.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 3.0,
+      "scr_est": 3.9000000000000004,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 2.7300000190734863,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 4.0,
+       "D": 5.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ],
+        [
+         2.0,
+         20.0
+        ],
+        [
+         2.0,
+         40.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 5.0,
+      "scr_est": 6.5,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 4.549999713897705,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 2.0,
+       "D": 20.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ],
+        [
+         1.0,
+         40.0
+        ],
+        [
+         2.0,
+         5.0
+        ],
+        [
+         2.0,
+         10.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     },
+     {
+      "SCR": 10.0,
+      "scr_est": 13.0,
+      "scr_est_on_grid": false,
+      "guard_scr_eval": 9.09999942779541,
+      "guard_evaluated_off_grid": true,
+      "guard_scr_outside_table": false,
+      "learned": {
+       "H": 0.5,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": []
+      },
+      "learned_guarded": {
+       "H": 1.0,
+       "D": 40.0,
+       "rides_all": true,
+       "failed_sags": [],
+       "guard_rejected": [
+        [
+         0.5,
+         40.0
+        ],
+        [
+         1.0,
+         5.0
+        ],
+        [
+         1.0,
+         10.0
+        ],
+        [
+         1.0,
+         20.0
+        ]
+       ],
+       "guard_evaluated_off_grid": true,
+       "guard_scr_outside_table": false
+      }
+     }
+    ]
+   }
+  }
+ }
 }

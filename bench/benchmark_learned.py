@@ -161,9 +161,99 @@ def run_base(pol):
                 summary=summary, rows=rows)
 
 
+E_LIST = [-0.3, -0.15, 0.0, 0.15, 0.3]
+SCR_REL_ERR = 0.3
+
+
+def on_grid_scr(x):
+    return any(abs(x - g) <= 1e-4 for g in SCR_)
+
+
+def run_error_sweep(pol):
+    """Deliverable 3: policy and guard see SCR_est = SCR_true * (1 + e); guard gets scr_rel_err = 0.3.
+
+    Simulation always uses SCR_true. Off-grid means the SCR value the guard evaluates, scr_est * (1 - rel_err),
+    is not a grid point, so the guard uses the minimum over the cell corners (not proven sound).
+    """
+    by_e = {}
+    for e in E_LIST:
+        scr_est_list = [float(s) * (1.0 + e) for s in SCR_]
+        learned = []
+        learned_guarded = []
+        rejected_list = []
+        guard_eval = []
+        off_grid = []
+        for s_est in scr_est_list:
+            h, d, _ = learned_policy.propose(pol, s_est)
+            prop = (float(h), float(d))
+            learned.append(prop)
+            g_setting, rej = step_admit(s_est, prop, SCR_REL_ERR)
+            learned_guarded.append(g_setting)
+            rejected_list.append(rej)
+            ge = guard_scr_eval(s_est, SCR_REL_ERR)
+            guard_eval.append(ge)
+            off_grid.append(not on_grid_scr(ge))
+        sim_learned = simulate_sites(SCR_, learned)
+        sim_guarded = simulate_sites(SCR_, learned_guarded)
+        rows = []
+        off_fails = 0
+        on_fails = 0
+        off_settings = 0
+        on_settings = 0
+        outside_table = 0
+        for i, s_true in enumerate(SCR_):
+            gs = learned_guarded[i]
+            outside = guard_eval[i] < SCR_[0]
+            outside_table += int(outside)
+            if gs is None:
+                gd = dict(H=None, D=None, rides_all=None, failed_sags=[])
+            else:
+                gd = dict(H=float(gs[0]), D=float(gs[1]),
+                          rides_all=sim_guarded[i]["rides_all"], failed_sags=sim_guarded[i]["failed_sags"])
+                if off_grid[i]:
+                    off_settings += 1
+                else:
+                    on_settings += 1
+                if not sim_guarded[i]["rides_all"]:
+                    if off_grid[i]:
+                        off_fails += 1
+                    else:
+                        on_fails += 1
+            gd["guard_rejected"] = rejected_list[i]
+            gd["guard_evaluated_off_grid"] = bool(off_grid[i])
+            gd["guard_scr_outside_table"] = bool(outside)
+            rows.append(dict(
+                SCR=float(s_true), scr_est=float(scr_est_list[i]),
+                scr_est_on_grid=bool(on_grid_scr(scr_est_list[i])),
+                guard_scr_eval=float(guard_eval[i]),
+                guard_evaluated_off_grid=bool(off_grid[i]),
+                guard_scr_outside_table=bool(outside),
+                learned=dict(H=learned[i][0], D=learned[i][1],
+                             rides_all=sim_learned[i]["rides_all"], failed_sags=sim_learned[i]["failed_sags"]),
+                learned_guarded=gd,
+            ))
+        sl = summarize(learned, sim_learned)
+        sg = summarize(learned_guarded, sim_guarded)
+        sg.update(off_grid_failures=int(off_fails), on_grid_failures=int(on_fails),
+                  settings_admitted_with_off_grid_scr=int(off_settings),
+                  settings_admitted_with_on_grid_scr=int(on_settings),
+                  guard_scr_outside_table_count=int(outside_table))
+        by_e[f"{e:+.2f}"] = dict(e=float(e), scr_rel_err=SCR_REL_ERR,
+                                 summary=dict(learned=sl, learned_guarded=sg), rows=rows)
+        print(f"e={e:+.2f}: learned fail {sl['fails']}/{len(SCR_)}, no certified {sl['no_certified_setting']}, "
+              f"mean H {sl['mean_H']:.2f} s | learned_guarded fail {sg['fails']}/{len(SCR_)} "
+              f"(off-grid {sg['off_grid_failures']}, on-grid {sg['on_grid_failures']}), "
+              f"no certified {sg['no_certified_setting']}, mean H "
+              f"{('n/a' if sg['mean_H'] is None else format(sg['mean_H'], '.2f') + ' s')}")
+    return dict(e_list=E_LIST, scr_rel_err=SCR_REL_ERR,
+                note="Off-grid guard SCR uses the cell corner bound, which is not proven sound.",
+                by_e=by_e)
+
+
 if __name__ == "__main__":
     pol = learned_policy.load()
     base = run_base(pol)
-    out = dict(base, error_sweep=None)
+    sweep = run_error_sweep(pol)
+    out = dict(base, error_sweep=sweep)
     json.dump(out, open(HERE / "benchmark_learned.json", "w"), indent=1)
     print("wrote", HERE / "benchmark_learned.json")
