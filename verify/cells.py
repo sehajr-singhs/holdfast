@@ -143,6 +143,6 @@ if __name__ == "__main__":
     corner = np.array([[[point[i, j:j + 2, k:k + 2, :].min() for k in range(len(D_) - 1)] for j in range(len(H_) - 1)] for i in range(len(SCR_))])
     ratio = env_cell / np.maximum(corner, 1e-9)
     print(f"cells: {env_cell.size}, proved CCT / corner-minimum heuristic: median {np.median(ratio):.2f}, min {ratio.min():.2f}, max {ratio.max():.2f}")
-    print(f"cells where the proof is lower than the heuristic (the heuristic would have over-admitted): {int((env_cell < corner - 1e-6).sum())}")
+    print(f"cells where the proved value is below the corner heuristic (the proof is more cautious there; this alone does not show the heuristic was unsafe): {int((env_cell < corner - 1e-6).sum())}")
     json.dump(dict(SCR=SCR_, H=H_, D=D_, VF=VF_, P0=P0, cell=cell.tolist(), env_cell=env_cell.tolist(), corner=corner.tolist(),
                    dt=DT, max_depth=MAX_DEPTH, boxes=boxes, seconds=time.time() - t0), open(HERE / "cells.json", "w"), indent=1)

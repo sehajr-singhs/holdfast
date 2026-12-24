@@ -42,16 +42,31 @@ certified setting exists there, which is the honest answer (that site needs powe
 ## Limits
 
 - Phasor model of one generic inverter; no EMT replay in this repo yet, no unbalanced faults or phase jumps.
-- The guard is sound exactly at grid points (each was certified and checked). Between grid points it takes the
-  minimum over the cell's corners, which is only a lower bound if CCT is monotone in each parameter, and on this grid
-  it is not monotone in H (worst step down 0.039 s) or SCR (0.004 s). The benchmark uses grid values only. Next step:
-  certify each cell with interval branch and bound instead of corners.
-- The adaptive policy is a rule, not a trained network. The learned layer is the next step.
+- The C guard still uses grid points and a corner bound between them (not monotone in H on this grid, worst step down
+  0.039 s). The proved cell values from `verify/cells.py` exist but are not yet compiled into the guard.
+- The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - SCR is assumed known; the guard takes an uncertainty margin, but no estimator is implemented.
+
+## Proof between grid points (`verify/cells.py`)
+
+The guard table above is certified at grid points. `cells.py` proves a ride-through time for every (H, D) inside each
+grid cell at once: validated interval integration of the fault-on trajectory with H and D as intervals, an analytic
+Lipschitz bound on the limiter's power curve, the energy certificate checked on the whole enclosure at every step,
+and branch and bound (cells split up to 3 times). Result over all 60 cells (`verify/cells.json`): the proved value is a
+median 77% of the corner minimum (range 10% to 83%). SCR is still fixed per run, so SCR between grid values is not
+covered yet, and float rounding is not directed (margins are far larger than rounding error).
+
+## OpenIBR adapter (`adapters/openibr/`)
+
+Certifies Heron Power's open OpenIBR controller (through a corrected phasor model of its machine model) over 162
+settings and replays the certified boundary in OpenIBR's own EMT test harness: 50 of 162 points replayed (100 EMT
+runs), 50 of 50 ride through at the certified time and 50 of 50 at the certified time plus 0.1 s. See
+`adapters/openibr/RESULT_openibr.md`. Requires a local OpenIBR clone with the harness patch from
+[openibr-ride-through](https://github.com/sehajr-singhs/openibr-ride-through).
 
 ## Learned layer
 
-`learn/policy.py` trains a small numpy MLP that maps estimated SCR to a proposed (H, D) setting from the certified grid, using `verify/model.simulate` on off-grid SCR values. `bench/benchmark_learned.py` compares the learned policy with the fixed setting, the test-list rule and the C guard, and runs an SCR estimation error sweep. See `RESULT.md` for the tables and limits.
+`learn/policy.py` trains a small numpy MLP that maps estimated SCR to a proposed (H, D) setting from the certified grid, using `verify/model.simulate` on off-grid SCR values. `bench/benchmark_learned.py` compares the learned policy with the fixed setting, the test-list rule and the C guard, and runs an SCR estimation error sweep. See `RESULTS_learned.md` for the tables and limits.
 
 ## Run
 
