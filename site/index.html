@@ -126,7 +126,7 @@
 <div class="layers">
   <div class="layer"><span class="n">6</span><div><b>Evidence pack</b><span>Certified envelope, EMT replays and failure ledger in a form an interconnection study can use.</span></div><span class="st">planned</span></div>
   <div class="layer"><span class="n">5</span><div><b>Fleet composition</b><span>Per-inverter certificates combined through the network so a plant or feeder carries one joint guarantee.</span></div><span class="st">research</span></div>
-  <div class="layer ai"><span class="n">4</span><div><b>Certificate and runtime guard</b><span>Checks every proposal against the proved envelope; falls back to a fixed safe setpoint outside it.</span></div><span class="st">in progress</span></div>
+  <div class="layer ai"><span class="n">4</span><div><b>Certificate and runtime guard</b><span>Checks every proposal against the proved envelope; falls back to a fixed safe setpoint outside it. Prototype: C99 guard generated from the verifier, about 35 ns per decision on a laptop CPU.</span></div><span class="st">prototype</span></div>
   <div class="layer ai"><span class="n">3</span><div><b>Learned adaptive layer</b><span>Proposes inertia, damping and limit settings for the grid it measures. Neural, but never trusted on its own.</span></div><span class="st">planned</span></div>
   <div class="layer"><span class="n">2</span><div><b>Grid-forming core</b><span>Virtual synchronous machine: inertia, damper, droop, exciter. Works with existing open GFM controllers.</span></div><span class="st">modeled</span></div>
   <div class="layer"><span class="n">1</span><div><b>Inner loops and current limiter</b><span>Voltage and current control, RMS and peak limiting.</span></div><span class="st">modeled</span></div>
@@ -139,6 +139,7 @@
 <tr><td>A verifier found genuine counterexamples to a learned Lyapunov function's conditions that 200,000 random samples missed; training with the verifier in the loop grew the certified region.</td><td>First-author paper, Tackling Climate Change with ML workshop at NeurIPS 2026 (<a href="https://www.climatechange.ai/papers/neurips2026/94">paper</a>)</td></tr>
 <tr><td>Hand-built verifier cross-checked against auto_LiRPA (0 contradictions over a 24-box scan) and against the dReal SMT solver.</td><td>Same project</td></tr>
 <tr><td>Compositional certificates: sound at polynomial cost to 20-D; certify to 4-D; obstruction traced to lossy network coupling.</td><td>Side project on scaling certificates</td></tr>
+<tr><td>First end-to-end slice: a certified ride-through envelope over 300 grid and controller settings (0 soundness violations when every certified time is simulated), exported to a C guard. In a benchmark, settings tuned on a short test list failed 2 of 5 sites on deep sags; the guarded version failed none, used less than half the inertia of one fixed setting, and flagged the one site where no setting can be certified.</td><td>Holdfast repository (phasor model)</td></tr>
 <tr><td>EMT replay of a production-grade open GFM controller caught two errors in my own reduced model; after correction, 106 of 108 faults agree and the certificate made no false calls.</td><td>Open code, public repository</td></tr>
 </table>
 
@@ -153,7 +154,7 @@
 
 <div class="sec-label">Honest limits</div>
 <ul class="limits">
-  <li>No learned controller has been deployed in this stack yet. The learned layer is planned; the certificate and replay pieces exist.</li>
+  <li>No learned controller has been deployed in this stack yet. The adaptive layer in the benchmark is a rule, not a trained network. The guard is sound at its grid points; between them it relies on a corner bound that needs a proper cell certificate.</li>
   <li>EMT agreement is shown on one controller and one fault family (balanced grid sags). Unbalanced faults, phase jumps and multi-inverter EMT are not done.</li>
   <li>Composition certifies only small systems today; the scaling machinery works but is conservative under network losses.</li>
   <li>No hardware yet.</li>

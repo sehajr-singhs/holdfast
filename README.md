@@ -1,0 +1,62 @@
+# Holdfast
+
+Certified physical AI for grid-forming inverters. A supervisory layer (fixed rules today, a learned policy next)
+proposes controller settings; a certificate decides whether they are allowed. This repository is the first
+end-to-end slice of that stack: verifier, generated C guard, and a closed-loop benchmark.
+
+Status: research prototype, phasor (RMS) model, one inverter on a Thevenin grid. Not EMT, not hardware.
+
+## Pieces
+
+| folder | what it is |
+|---|---|
+| `verify/model.py` | generic grid-forming inverter (virtual synchronous machine, circular current limiter) against a grid of strength SCR |
+| `verify/certify.py` | energy (Lyapunov) certificate with the basin condition; certified critical clearing time (CCT) |
+| `verify/envelope.py` | certifies CCT over a family (SCR x H x D x sag depth), checks soundness and tightness by simulation, exports `guard/holdfast_envelope_autogen.h` |
+| `guard/` | `holdfast_guard.c`: C99, no heap, admits a proposed (H, D) for a measured SCR only if the certified CCT covers the required ride-through time. `test_guard.c`: unit checks and timing |
+| `bench/benchmark.py` | fixed tuning vs test-list adaptive tuning vs guarded adaptive tuning, calling the C guard through ctypes |
+| `site/` | whitepaper page |
+
+## Results (all reproducible with the commands below)
+
+**Envelope** (`verify/envelope.py`): 300 points (SCR 1.5 to 10, H 0.5 to 8 s, D 5 to 40, sags to 0.05 / 0.3 / 0.5 pu, rated power).
+- Soundness: a fault 1 ms shorter than every certified CCT was simulated at all 300 points: **0 violations**.
+- Tightness: certified CCT is a median 0.82 of the simulated CCT (where the simulated CCT is at least 50 ms: median 0.77,
+  range 0.33 to 1.12; values above 1 are within the 10 ms step used to find the simulated CCT).
+
+**Guard** (`guard/test_guard.exe`): all unit checks pass; about 35 ns per decision on a laptop CPU (x86, -O2). That
+is not an embedded timing claim; a C2000 or similar target still has to be measured.
+
+**Benchmark** (`bench/benchmark.py`, required ride-through 40 ms for all three sags):
+
+| policy | sites failing a required sag | sites flagged "no certified setting" | mean H where a setting was used |
+|---|---|---|---|
+| fixed (one setting for every site) | 1 of 5 (SCR 1.5) | 0 | 4.00 s |
+| adaptive, tuned on a test list (shallow sag only) | 2 of 5 (SCR 1.5, 2) | 0 | 0.60 s |
+| adaptive + Holdfast guard | **0 of 5** | 1 (SCR 1.5) | 1.88 s |
+
+The test-list policy looks fine on the cases it was tuned on and fails the deep sags. The guarded policy never
+fails, uses less than half the inertia of the fixed setting, and instead of failing at SCR 1.5 it reports that no
+certified setting exists there, which is the honest answer (that site needs power curtailment or a different mode).
+
+## Limits
+
+- Phasor model of one generic inverter; no EMT replay in this repo yet, no unbalanced faults or phase jumps.
+- The guard is sound exactly at grid points (each was certified and checked). Between grid points it takes the
+  minimum over the cell's corners, which is only a lower bound if CCT is monotone in each parameter, and on this grid
+  it is not monotone in H (worst step down 0.039 s) or SCR (0.004 s). The benchmark uses grid values only. Next step:
+  certify each cell with interval branch and bound instead of corners.
+- The adaptive policy is a rule, not a trained network. The learned layer is the next step.
+- SCR is assumed known; the guard takes an uncertainty margin, but no estimator is implemented.
+
+## Run
+
+```
+pip install numpy
+cd verify && python envelope.py          # about 9 minutes on a laptop
+cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard
+gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c   # .so on Linux
+cd ../bench && python benchmark.py
+```
+
+Apache 2.0. Sehaj Randhir Singh.
