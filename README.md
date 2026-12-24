@@ -49,6 +49,10 @@ certified setting exists there, which is the honest answer (that site needs powe
 - The adaptive policy is a rule, not a trained network. The learned layer is the next step.
 - SCR is assumed known; the guard takes an uncertainty margin, but no estimator is implemented.
 
+## Learned layer
+
+`learn/policy.py` trains a small numpy MLP that maps estimated SCR to a proposed (H, D) setting from the certified grid, using `verify/model.simulate` on off-grid SCR values. `bench/benchmark_learned.py` compares the learned policy with the fixed setting, the test-list rule and the C guard, and runs an SCR estimation error sweep. See `RESULT.md` for the tables and limits.
+
 ## Run
 
 ```
