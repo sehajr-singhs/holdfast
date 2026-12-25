@@ -3,6 +3,7 @@
 #include <time.h>
 #include "holdfast_guard.h"
 #include "holdfast_envelope_autogen.h"
+#include "holdfast_cells_autogen.h"
 
 static int fails = 0;
 #define CHECK(c, msg) do { if (!(c)) { printf("FAIL: %s\n", msg); fails++; } } while (0)
@@ -10,16 +11,19 @@ static int fails = 0;
 int main(void)
 {
     hf_proposal p; hf_decision d; int i, j, k; volatile float sink = 0; clock_t t0; double ns;
-    /* 1. on-grid proposals return the table value exactly */
+    /* 1. on-grid proposals are at least the point certificate and marked proved */
     for (i = 0; i < HF_N_SCR; i++) for (j = 0; j < HF_N_H; j++) for (k = 0; k < HF_N_D; k++) {
         p.scr_est = HF_SCR_GRID[i]; p.scr_rel_err = 0.0f; p.H = HF_H_GRID[j]; p.D = HF_D_GRID[k];
         d = hf_guard_admit(&p, 0.0f);
-        CHECK(d.cct_lb == HF_CCT[i][j][k], "on-grid value");
+        CHECK(d.cct_lb >= HF_CCT[i][j][k] && d.proved, "on-grid value is at least the point certificate, and proved");
     }
-    /* 2. off-grid proposals never exceed any corner of their cell */
-    p.scr_est = 2.5f; p.scr_rel_err = 0.0f; p.H = 1.5f; p.D = 15.0f;
+    /* 2. an (H, D) strictly inside a cell at a grid SCR uses that cell's proved value and is marked proved */
+    p.scr_est = 3.0f; p.scr_rel_err = 0.0f; p.H = 1.5f; p.D = 15.0f;
     d = hf_guard_admit(&p, 0.0f);
-    CHECK(d.cct_lb <= HF_CCT[1][1][1] && d.cct_lb <= HF_CCT[2][2][2], "off-grid is a lower bound of its corners");
+    CHECK(d.cct_lb == HF_CCT_CELL[2][1][1] && d.proved, "interior point uses its proved cell");
+    /* 2b. SCR between grid values is snapped down and NOT marked proved */
+    p.scr_est = 2.5f; d = hf_guard_admit(&p, 0.0f);
+    CHECK(!d.proved && d.cct_lb == HF_CCT_CELL[1][1][1], "off-grid SCR snaps down, not proved");
     /* 3. outside the table is rejected */
     p.scr_est = 1.0f; d = hf_guard_admit(&p, 0.0f); CHECK(!d.admitted, "weak grid below table rejected");
     p.scr_est = 3.0f; p.H = 0.2f; d = hf_guard_admit(&p, 0.0f); CHECK(!d.admitted, "H below table rejected");

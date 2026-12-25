@@ -20,6 +20,9 @@ typedef struct {
 typedef struct {
     int   admitted;     /* 1 = inside the certified envelope */
     float cct_lb;       /* certified ride-through lower bound used for the decision [s] (0 if outside the table) */
+    int   proved;       /* 1 = cct_lb is proved for this exact (SCR, H, D): SCR on a grid value, (H, D) anywhere in the
+                           table (grid point or inside a proved cell). 0 = SCR fell between grid values and was snapped
+                           down to the next grid value, which is not covered by a proof (CCT is not monotone in SCR). */
 } hf_decision;
 
 /* t_req: ride-through time the setting must be certified for [s]. */

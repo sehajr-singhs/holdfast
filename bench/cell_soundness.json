@@ -1,0 +1,21 @@
+{
+ "samples": 400,
+ "all_proved": true,
+ "per_sag": {
+  "0.05": {
+   "tested": 395,
+   "slipped": 0
+  },
+  "0.3": {
+   "tested": 395,
+   "slipped": 0
+  },
+  "0.5": {
+   "tested": 395,
+   "slipped": 0
+  }
+ },
+ "total_tested": 1185,
+ "total_slipped": 0,
+ "median_proved_cct_ms": 32.00000151991844
+}

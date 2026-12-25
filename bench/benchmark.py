@@ -28,7 +28,7 @@ class Prop(ctypes.Structure):
 
 
 class Dec(ctypes.Structure):
-    _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float)]
+    _fields_ = [("admitted", ctypes.c_int), ("cct_lb", ctypes.c_float), ("proved", ctypes.c_int)]
 
 
 lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))

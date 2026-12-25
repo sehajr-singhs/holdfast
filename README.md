@@ -24,7 +24,7 @@ Status: research prototype, phasor (RMS) model, one inverter on a Thevenin grid.
 - Tightness: certified CCT is a median 0.82 of the simulated CCT (where the simulated CCT is at least 50 ms: median 0.77,
   range 0.33 to 1.12; values above 1 are within the 10 ms step used to find the simulated CCT).
 
-**Guard** (`guard/test_guard.exe`): all unit checks pass; about 35 ns per decision on a laptop CPU (x86, -O2). That
+**Guard** (`guard/test_guard.exe`): all unit checks pass; about 90 ns per decision with the cell lookup on a laptop CPU (x86, -O2). That
 is not an embedded timing claim; a C2000 or similar target still has to be measured.
 
 **Benchmark** (`bench/benchmark.py`, required ride-through 40 ms for all three sags):
@@ -42,8 +42,9 @@ certified setting exists there, which is the honest answer (that site needs powe
 ## Limits
 
 - Phasor model of one generic inverter; no EMT replay in this repo yet, no unbalanced faults or phase jumps.
-- The C guard still uses grid points and a corner bound between them (not monotone in H on this grid, worst step down
-  0.039 s). The proved cell values from `verify/cells.py` exist but are not yet compiled into the guard.
+- The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
+  (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values is snapped down to the next
+  grid value and the decision is marked `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s).
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
 - SCR is assumed known; the guard takes an uncertainty margin, but no estimator is implemented.
 
@@ -55,6 +56,10 @@ Lipschitz bound on the limiter's power curve, the energy certificate checked on 
 and branch and bound (cells split up to 3 times). Result over all 60 cells (`verify/cells.json`): the proved value is a
 median 77% of the corner minimum (range 10% to 83%). SCR is still fixed per run, so SCR between grid values is not
 covered yet, and float rounding is not directed (margins are far larger than rounding error).
+
+Compiled into the guard, the cells were checked end to end (`bench/cell_soundness.py`): 400 random (H, D) settings
+strictly between grid points at grid SCRs, each simulated at its proved time minus 1 ms for all three sag depths:
+1,185 faults, 0 slips (`bench/cell_soundness.json`). The benchmark results are unchanged with the new guard.
 
 ## OpenIBR adapter (`adapters/openibr/`)
 
