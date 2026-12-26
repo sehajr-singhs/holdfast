@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!-- GENERATED FILE SOURCE. Edit site/template.html, then run: python site/build.py -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holdfast: certified control for grid-forming inverters</title>
+<meta name="description" content="Holdfast is a control stack for grid-forming inverters: an offline proof, a generated C99 guard, a tuner that proposes settings, and a virtual HIL loop inside the OpenIBR firmware EMT harness.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff; --ink: #111111; --ink2: #555555; --ink3: #8a8a8a; --line: #e6e6e6; --soft: #f5f5f4;
+    --acc: #2353d8; --acc-soft: #eef2fd;
+    --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "SF Mono", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--acc-soft); }
+  a { color: var(--ink); text-decoration: underline; text-decoration-color: #c8c8c8; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--acc); color: var(--acc); }
+  code { font-family: var(--mono); font-size: 0.86em; background: var(--soft); padding: 1px 5px; border-radius: 3px; }
+  pre { font-family: var(--mono); font-size: 13px; background: var(--soft); padding: 16px 18px; border-radius: 6px; overflow-x: auto; line-height: 1.6; margin: 12px 0; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
+
+  /* top bar */
+  .top { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 24px; }
+  .brand { font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .top nav { display: flex; gap: 22px; font-size: 13.5px; flex-wrap: wrap; }
+  .top nav a { text-decoration: none; color: var(--ink2); }
+  .top nav a:hover { color: var(--acc); }
+  .top .ext { display: flex; gap: 16px; font-family: var(--mono); font-size: 12.5px; }
+  .top .ext a { text-decoration: none; }
+
+  /* hero */
+  .hero { padding: 110px 0 70px; }
+  .hero h1 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.06; font-weight: 500; letter-spacing: -0.028em; max-width: 960px; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero .sub { font-size: 20px; line-height: 1.55; color: var(--ink2); max-width: 760px; margin-top: 30px; }
+  .hero .status { font-family: var(--mono); font-size: 12.5px; color: var(--ink3); margin-top: 24px; letter-spacing: 0.02em; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); margin-top: 64px; }
+  .stat { padding: 20px 22px 6px 0; }
+  .stat + .stat { padding-left: 22px; border-left: 1px solid var(--line); }
+  .stat .v { font-size: 40px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat .v small { font-size: 16px; color: var(--ink2); font-weight: 400; letter-spacing: 0; }
+  .stat .k { font-size: 13.5px; color: var(--ink2); margin-top: 8px; line-height: 1.45; }
+
+  /* sections, label column like the proposal page */
+  .sec { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; padding: 72px 0; border-top: 1px solid var(--line); }
+  .lab { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); padding-top: 9px; }
+  .lab span { display: block; color: var(--acc); margin-bottom: 4px; }
+  .body { max-width: 780px; }
+  .body.wide { max-width: none; }
+  .sec.full { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sec.full .lab { padding-top: 0; }
+  .body h2 { font-size: 30px; line-height: 1.2; font-weight: 500; letter-spacing: -0.018em; margin-bottom: 22px; max-width: 760px; }
+  .body h3 { font-size: 17px; font-weight: 600; margin: 34px 0 10px; }
+  .body h4 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; }
+  .body p { margin-bottom: 14px; color: #222; }
+  .body ul { margin: 6px 0 16px 0; list-style: none; }
+  .body ul li { position: relative; padding-left: 20px; margin-bottom: 9px; }
+  .body ul li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 1px; background: var(--ink3); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); margin: 22px 0 8px; }
+  .fact { padding: 16px 18px 16px 0; border-bottom: 1px solid var(--line); }
+  .fact:nth-child(even) { padding-left: 18px; border-left: 1px solid var(--line); }
+  .fact b { display: block; font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .fact span { font-size: 14px; color: var(--ink2); line-height: 1.45; display: block; margin-top: 2px; }
+  figure { margin: 26px 0 8px; }
+  figure img { width: 100%; height: auto; display: block; }
+  figcaption { font-size: 13.5px; color: var(--ink2); margin-top: 10px; line-height: 1.5; }
+  .note, .body p.note { font-size: 13.5px; color: var(--ink3); }
+
+  /* architecture */
+  .archwrap { overflow-x: auto; margin: 8px 0 6px; }
+  svg.arch { width: 100%; min-width: 760px; height: auto; display: block; }
+  svg.arch text { font-family: var(--sans); fill: var(--ink); }
+  svg.arch .t { font-size: 16px; font-weight: 600; }
+  svg.arch .s { font-size: 13px; fill: var(--ink2); }
+  svg.arch .num { font-family: var(--mono); font-size: 13px; fill: var(--acc); font-weight: 500; }
+  svg.arch .lane { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; fill: var(--ink3); }
+  svg.arch .node rect { fill: #fff; stroke: var(--ink); stroke-width: 1.2; }
+  svg.arch .node.accent rect { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 2; }
+  svg.arch .node.pending rect { stroke: #b5b5b5; stroke-dasharray: 5 4; }
+  svg.arch .node.pending text { fill: var(--ink3); }
+  svg.arch .frame { fill: none; stroke: #cfcfcf; stroke-dasharray: 2 4; }
+  svg.arch .ar { stroke: var(--ink); stroke-width: 1.3; fill: none; }
+  svg.arch marker path { fill: var(--ink); }
+  ol.stages { list-style: none; counter-reset: s; margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+  ol.stages li { padding: 18px 20px 18px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; color: var(--ink2); line-height: 1.5; }
+  ol.stages li b { display: block; color: var(--ink); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  ol.stages li i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--acc); margin-right: 8px; }
+
+  /* tables */
+  .tw { overflow-x: auto; margin: 14px 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 1.45; }
+  th { text-align: left; font-weight: 500; color: var(--ink3); font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding: 0 14px 9px 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+  td { padding: 9px 14px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .src { font-size: 12px; color: var(--ink3); margin-bottom: 26px; }
+  .src code { background: none; padding: 0; }
+  details { margin: 10px 0 18px; border-top: 1px solid var(--line); }
+  details summary { cursor: pointer; padding: 12px 0; font-size: 14.5px; font-weight: 500; list-style: none; }
+  details summary::before { content: "+"; font-family: var(--mono); color: var(--acc); display: inline-block; width: 20px; }
+  details[open] summary::before { content: "\2212"; }
+  .pend { margin-top: 30px; padding-top: 4px; }
+
+  /* lists */
+  ul.limits li { margin-bottom: 14px; }
+  ul.up { margin-top: 8px; }
+  ul.up li { padding: 12px 0 12px 0 !important; border-bottom: 1px solid var(--line); margin: 0 !important; display: grid; grid-template-columns: 340px 1fr auto; gap: 16px; align-items: baseline; }
+  ul.up li::before { display: none; }
+  ul.up .tag { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+  ul.up .state { font-family: var(--mono); font-size: 11.5px; color: var(--acc); text-transform: uppercase; letter-spacing: 0.08em; }
+  blockquote { border-left: 2px solid var(--acc); padding: 4px 0 4px 18px; margin: 14px 0; color: #222; }
+
+  footer { border-top: 1px solid var(--ink); padding: 26px 0 60px; font-size: 13px; color: var(--ink2); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 30px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .wrap { padding: 0 22px; }
+    .top nav { display: none; }
+    .hero { padding: 64px 0 44px; }
+    .hero .sub { font-size: 17.5px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: none; padding-left: 0; }
+    .stat .v { font-size: 32px; }
+    .sec { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 52px 0; }
+    .facts, ol.stages { grid-template-columns: 1fr; }
+    .fact:nth-child(even) { padding-left: 0; border-left: none; }
+    ul.up li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media print { .top { position: static; } .sec { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Holdfast</a>
+  <nav>
+    <a href="#stack">Stack</a><a href="#proof">Proof</a><a href="#guard">Guard</a><a href="#tuner">Tuner</a><a href="#hil">Virtual HIL</a><a href="#codes">Grid codes</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#open">Open source</a>
+  </nav>
+  <div class="ext"><a href="whitepaper/holdfast_whitepaper.pdf">Whitepaper</a><a href="https://github.com/sehajr-singhs/holdfast">GitHub</a></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="hero">
+  <h1>Certified control for grid-forming inverters, <em>from the proof to the firmware loop.</em></h1>
+  <p class="sub">Holdfast is a full control stack. An offline proof says which faults a controller setting rides through. A generated C guard enforces that proof at runtime. A tuner proposes settings and the guard decides. The whole loop runs inside the EMT test harness of Heron Power's open-source OpenIBR firmware.</p>
+  <p class="status">Research prototype. Proofs on a phasor model of one inverter. EMT for validation. No hardware yet.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">{{sndSlips}} <small>slips</small></div><div class="k">in {{sndFaults}} faults simulated at the proved time minus 1 ms, through the C guard</div></div>
+    <div class="stat"><div class="v">{{silAdmSlip}} <small>admitted and slipped</small></div><div class="k">in {{silRuns}} EMT runs with the guard inside OpenIBR's loop</div></div>
+    <div class="stat"><div class="v">{{fpCode}} <small>bytes</small></div><div class="k">of guard code, {{fpTables}} bytes of tables, {{fpRam}} bytes of RAM, no heap</div></div>
+    <div class="stat"><div class="v">{{benchGuardFails}} <small>of {{benchSites}}</small></div><div class="k">sites fail with the guard, against {{benchListFails}} of {{benchSites}} for test-list tuning</div></div>
+  </div>
+</section>
+
+<section class="sec" id="problem">
+  <div class="lab">Problem</div>
+  <div class="body">
+    <h2>A test list says the listed cases passed. It says nothing about the cases between them.</h2>
+    <p>Grid-forming inverters are approved by passing a fixed list of simulated faults. The failures that matter sit in the gaps: deep sags, weak grids, the moment the current limiter engages. Every new site or setting change means another study.</p>
+    <p>Adaptive tuning makes this worse. A tuner fitted to the list looks perfect on the list. In the repo's benchmark, a rule tuned on the shallow sag only fails {{benchListFails}} of {{benchSites}} sites on the deep sags. The same rule behind the Holdfast guard fails {{benchGuardFails}}. It uses a mean inertia of {{benchGuardMeanH}} s, against {{benchFixedMeanH}} s for one fixed setting. At SCR {{benchGuardNoneScr}} it reports that no certified setting exists, which is the honest answer.</p>
+    <figure><img src="figs/f3_benchmark.png" alt="Bar charts: sites failing a required sag and mean inertia, for a fixed setting, a test-list tuner, and the guarded tuner"><figcaption>Required ride-through {{benchTreqMs}} ms on all sags, {{benchSites}} sites. Source: <code>bench/benchmark.json</code>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec full" id="stack">
+  <div class="lab">The stack</div>
+  <div class="body wide">
+    <h2>Proposals are cheap. Admission needs a proof.</h2>
+    <div class="archwrap">{{B:diagram}}</div>
+    <p class="note">Dashed boxes are pending. They fill in from their result files when those exist.</p>
+    <ol class="stages">
+      <li><b><i>1</i>Proof</b>Energy certificate with a basin condition, checked over whole boxes of settings and grid strengths.</li>
+      <li><b><i>2</i>Guard</b>The proofs compiled into C99 tables. Admits a setting only if its proved time covers the requirement.</li>
+      <li><b><i>3</i>Tuner</b>A rule or a learned policy proposes inertia H and damping D. It is never trusted on its own.</li>
+      <li><b><i>4</i>Virtual HIL</b>The compiled guard inside OpenIBR's own EMT loop, with ADC, noise, delay and an online estimator.</li>
+      <li><b><i>5</i>Fleet</b>{{B:stageFleet}}</li>
+      <li><b><i>6</i>Grid codes</b>{{B:stageCodes}}</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="proof">
+  <div class="lab"><span>Stage 1</span>Proof</div>
+  <div class="body">
+    <h2>What is proved, exactly.</h2>
+    <p>Take a box of settings (H, D), an interval of grid strength SCR and a pre-fault power. The certificate returns a time T. For every member of the box, every sag depth ({{envSags}} pu) and every fault up to T long, the rotor angle never reaches the unstable boundary after the fault clears.</p>
+    <p>The fault-on trajectory is enclosed by validated interval integration, with H, D and the grid reactance 1/SCR as intervals. After clearing, the energy W = H&nbsp;w<sup>2</sup> + V(delta) is checked on the whole enclosure. The basin condition is part of the check: the state must sit below the energy of the unstable equilibrium and inside its angle bracket. Branch and bound splits a cell until the check passes.</p>
+    <div class="facts">
+      <div class="fact"><b>{{envViolations}} violations</b><span>at {{envPoints}} grid points, each simulated 1 ms short of its certified time</span></div>
+      <div class="fact"><b>{{scrCells}} SCR cells</b><span>SCR is a proof dimension from {{envScrLo}} to infinity, so grid strengths between the grid points are proved, not snapped</span></div>
+      <div class="fact"><b>{{sndSlips}} slips in {{sndFaults}}</b><span>faults through the C guard at the proved time minus 1 ms. Independent recheck with a new seed: {{recheckSlips}} in {{recheckFaults}}</span></div>
+      <div class="fact"><b>{{pLo}} to {{pHi}} pu</b><span>pre-fault power cells. When nothing is proved at rated power, the guard returns the largest proved power</span></div>
+    </div>
+    <p>The price is conservatism. At grid points the certified time is a median {{envTightMedian}} of the simulated limit. Over whole SCR cells it is a median {{tightMedian}} (range {{tightMin}} to {{tightMax}}), and it never exceeded the simulated limit ({{tightAbove}} of {{tightSamples}}). In the weakest SCR band the proved time is {{weakBandLo}} to {{weakBandHi}} ms depending on the (H, D) cell; in the strongest it is {{strongBandLo}} to {{strongBandHi}} ms.</p>
+    <p>The C port of the box integrator matches the Python reference exactly: {{kernIdentical}} of {{kernBoxes}} random boxes and all {{kernValues}} rated-table values.</p>
+    <figure><img src="figs/f5_scr_cells.png" alt="Proved ride-through time against grid strength for four inertia cells"><figcaption>Each step is one proved SCR cell. The value holds for every SCR, H and D inside the cell. Source: <code>verify/cells3d.json</code>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="guard">
+  <div class="lab"><span>Stage 2</span>Guard</div>
+  <div class="body">
+    <h2>The proof, compiled into a few hundred bytes of C.</h2>
+    <p>The verifier exports its proofs as C tables. <code>holdfast_guard.c</code> is C99 with no heap and no recursion. It takes a proposed (H, D), an SCR interval and a required ride-through time. It admits the proposal only if the proved time covers the requirement for every SCR in the interval. If nothing is admitted, <code>hf_guard_derate</code> returns the largest proved pre-fault power and a setting, so the inverter can derate instead of trip.</p>
+    <div class="facts">
+      <div class="fact"><b>{{guardChecks}} checks</b><span>{{guardFailed}} failed in the unit tests</span></div>
+      <div class="fact"><b>{{nsRangePoint}} to {{nsDerateAny}} ns</b><span>per decision on a laptop, depending on the call. Not an embedded timing claim</span></div>
+      <div class="fact"><b>{{fpCode}} bytes</b><span>of code with OpenIBR's tables, {{fpCodeOs}} bytes size-optimized, {{fpRam}} bytes of RAM</span></div>
+      <div class="fact"><b>{{reproSame}} of {{reproN}}</b><span>published benchmarks byte-identical after the guard was extended</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tuner">
+  <div class="lab"><span>Stage 3</span>Tuner</div>
+  <div class="body">
+    <h2>The tuner proposes. The guard decides.</h2>
+    <p>Two tuners exist. One is a rule tuned on a test list. The other is a small learned policy: an MLP with {{mlpHidden}} hidden units that picks one of {{mlpActions}} grid settings from the estimated SCR, trained on {{mlpTrain}} SCR values. Unchecked, the learned policy fails {{learnedFails}} site. Behind the guard it fails {{learnedGuardFails}}.</p>
+    <p>The guard is only as good as the SCR interval it is given. With the estimate off by up to {{sweepErr}}% in either direction, the most guarded failures in any row of the sweep is {{sweepMaxFails}}. Sites with no proved setting at rated power derate to a proved power or report that none exists.</p>
+  </div>
+</section>
+
+<section class="sec" id="hil">
+  <div class="lab"><span>Stage 4</span>Virtual HIL</div>
+  <div class="body">
+    <h2>The same compiled guard, inside OpenIBR's EMT loop.</h2>
+    <p><code>sil_host.c</code> links OpenIBR's own test-harness plant ({{silPlantKhz}} kHz network and converter) and its controller ({{silCtrlKhz}} kHz) from a local checkout. The guard runs every {{silStepUs}} us behind a {{silAdcBits}}-bit ADC model with sensor noise, a {{silDelay}}-sample transport delay ({{silDelayUs}} us) that OpenIBR's controller also sees, and an online SCR estimator. The estimator needs a {{silDither}} pu reactive dither at {{silDitherHz}} Hz. The guard source is unchanged. Its tables come from the certificate of OpenIBR's machine model.</p>
+    <div class="facts">
+      <div class="fact"><b>{{rpRide}} of {{rpN}}</b><span>certified points ride through in OpenIBR's EMT harness at the certified time; {{rpMarginRide}} of {{rpMarginN}} at the certified time plus {{rpMarginS}} s</span></div>
+      <div class="fact"><b>{{estCovered}} of {{estRuns}}</b><span>estimator runs where the interval held the true SCR at every pre-fault step</span></div>
+      <div class="fact"><b>{{silRide}} of {{silRuns}}</b><span>closed-loop EMT runs ride through, under every policy. The guard rejected the tuner in {{silRej}} of {{silRejN}}</span></div>
+      <div class="fact"><b>{{cvRideFail}} false calls</b><span>the phasor certificate never predicted a ride-through that EMT missed ({{cvRideRide}} agreed, {{cvNotRide}} conservative)</span></div>
+    </div>
+    <p>The estimator is the weak link. Its point estimate reads the grid {{estBiasLo}} to {{estBiasHi}}% weaker than it is up to SCR 5. Its interval is wide (at SCR 3, as wide as {{estThreeLo}} to {{estThreeHi}}), so the guard often finds no certified setting. Slips appear only on 0 pu sags of {{longSlipTf}} s, far beyond every certified time: {{longSlips}} of {{longRuns}} long-sag runs.</p>
+    <p>Timing on an x86 laptop, not a DSP: {{tmNetLo}} to {{tmNetHi}} TSC ticks per guard call at p50 ({{tmGhz}} GHz TSC), and a supervisory step p50 of {{tmStepLo}} to {{tmStepHi}} us over {{tmRuns}} runs.</p>
+    <figure><img src="figs/f6_estimator.png" alt="Estimator intervals against the exact harness SCR"><figcaption>The worst-case interval contains the exact value in every run. The point estimate is biased low below SCR 10. Source: <code>adapters/openibr/sil/sil_summary.json</code>.</figcaption></figure>
+  </div>
+</section>
+
+{{B:fleet}}
+
+<section class="sec" id="codes">
+  <div class="lab"><span>Stage 6</span>Grid codes</div>
+  <div class="body">
+    <h2>IEEE 2800 phase jumps, certified point by point.</h2>
+    <p>A phase jump is certified with the same energy function. The certified maximum does not depend on H or D. Against the IEEE 2800-2022 requirement of {{ieeeReq}} degrees, {{ieeeBothOk}} of {{ieeeN}} operating points meet it in both directions. The positive direction falls short at {{ieeePosBelow}} point and the negative direction at {{ieeeNegBelow}}, mostly at rated power. Jumps of the certified maximum minus {{pjMargin}} degrees were simulated at {{pjPoints}} points per direction: {{pjSlips}} slips.</p>
+    <p>Frequency steps and ramps are simulated only, not certified.</p>
+    <figure><img src="figs/f7_phasejump.png" alt="Certified maximum phase jump against SCR for three power levels, with the 25 degree line"><figcaption>Source: <code>verify/phasejump.json</code>, <code>verify/phasejump_ieee.json</code>.</figcaption></figure>
+    {{B:joint}}
+  </div>
+</section>
+
+<section class="sec" id="results">
+  <div class="lab">Results</div>
+  <div class="body">
+    <h2>Every number on this page is read from the repo's result files.</h2>
+    <p><code>site/build.py</code> writes this page from a template and the JSON files. The audit list of each number and its source is <a href="numbers_used.json"><code>numbers_used.json</code></a>.</p>
+    <h3>Rule benchmark</h3>
+    {{T:bench}}
+    <h3>Learned policy</h3>
+    {{T:learned}}
+    <h3>SCR estimation error, learned policy behind the interval guard</h3>
+    {{T:sweep}}
+    <h3>Soundness of the SCR cells, through the C guard</h3>
+    {{T:soundness}}
+    <h3>Closed loop inside OpenIBR's EMT loop</h3>
+    {{T:silTotals}}
+    <details><summary>Proved ride-through at rated power [ms], minimum over each SCR band</summary>{{T:rated}}</details>
+    <details><summary>Certified power ceiling [pu], largest proved power cell per SCR band</summary>{{T:ceiling}}</details>
+    <details><summary>Online SCR estimator against the exact harness SCR</summary>{{T:estimator}}</details>
+    <details><summary>Guard timing and footprint</summary>{{T:guardtime}}{{T:footprint}}</details>
+    <details><summary>Phase jump against IEEE 2800-2022</summary>{{T:ieee}}</details>
+    <details><summary>Frequency events (simulation, not a certificate)</summary>{{T:freq}}</details>
+  </div>
+</section>
+
+<section class="sec" id="limits">
+  <div class="lab">Limits</div>
+  <div class="body">
+    <h2>What this does not show.</h2>
+    <p class="note">Copied from the README at build time. Section references point to the README.</p>
+    {{B:limits}}
+  </div>
+</section>
+
+<section class="sec" id="open">
+  <div class="lab">Open source</div>
+  <div class="body">
+    <h2>Ecosystem and upstream work.</h2>
+    <p>Holdfast's virtual HIL builds against <a href="https://github.com/HeronPower/OpenIBR">OpenIBR</a>, Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company). OpenIBR is linked at build time, not copied into this repo. The harness patch for scripted fault sweeps is in <a href="https://github.com/sehajr-singhs/openibr-ride-through">openibr-ride-through</a>.</p>
+    <h3>Upstream contributions</h3>
+    {{B:upstream}}
+    <p class="note">Power Grid Model is separate upstream work. It is not used inside Holdfast.</p>
+    <h3>Related study</h3>
+    <p><a href="https://github.com/sehajr-singhs/gfm-ride-through-generalization">gfm-ride-through-generalization</a> asks whether an energy certificate built on a simple model stays sound across settings and richer models. From its README:</p>
+    <blockquote>Part of my research collaboration with Dr. Ulrich Münz's Advanced Control and Optimization group at Siemens Technology (Princeton). I proposed the project; they advise it. The code and results here are mine and use a public pilot inverter model only: no Siemens or vendor models, code or data.</blockquote>
+  </div>
+</section>
+
+<section class="sec" id="run">
+  <div class="lab">Reproduce</div>
+  <div class="body">
+    <h2>Run it.</h2>
+<pre>pip install numpy matplotlib
+(cd verify &amp;&amp; python envelope.py)
+(cd guard &amp;&amp; gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c &amp;&amp; ./test_guard)
+(cd bench &amp;&amp; python benchmark.py)
+sh adapters/openibr/sil/build.sh        # needs a local OpenIBR checkout
+python site/make_figs.py &amp;&amp; python site/build.py
+python site/whitepaper/make_numbers.py   # then pdflatex main.tex in site/whitepaper</pre>
+    <p>The <a href="whitepaper/holdfast_whitepaper.pdf">whitepaper</a> is built the same way: <code>site/whitepaper/make_numbers.py</code> writes every number as a LaTeX macro from the same files.</p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <span>Holdfast. Sehaj Randhir Singh. Apache 2.0.</span>
+  <span><a href="https://github.com/sehajr-singhs/holdfast">github.com/sehajr-singhs/holdfast</a></span>
+</div></footer>
+</body>
+</html>
