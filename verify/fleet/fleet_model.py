@@ -15,6 +15,7 @@ an explicit ODE and is present in real GFM controllers. With a single inverter t
 direction of the current reference, which is the same thing the growing virtual reactance in verify/model.py does.
 Written for Holdfast; public example network, no vendor data.
 """
+import os
 import numpy as np
 
 W0 = 2 * np.pi * 60.0
@@ -25,7 +26,10 @@ TAU = 0.005
 
 # Radial feeder with a weak tie. Buses: 'g' infinite grid, 0 substation, 1..4 inverter PCCs.
 # (from, to, R, X) in pu on the inverter rating.
-LINES = [("g", 0, 0.01, 0.05),
+# Two variants: 'base' (grid tie X = 0.05) and 'weak' (grid tie X = 0.12, shared by all four inverters). Env FLEET_NET.
+NET = os.environ.get("FLEET_NET", "base")
+XG = {"base": 0.05, "weak": 0.12}[NET]
+LINES = [("g", 0, XG / 5, XG),
          (0, 1, 0.03, 0.15), (1, 2, 0.03, 0.15),
          (0, 3, 0.03, 0.15), (3, 4, 0.03, 0.15),
          (2, 4, 0.06, 0.40)]        # weak tie between the two feeder ends

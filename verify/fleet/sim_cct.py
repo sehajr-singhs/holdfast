@@ -5,12 +5,15 @@ sim_cct() scans durations on a coarse grid, then refines the first failing brack
 through and hi failed (hi = inf if every tested duration up to tmax rode through). Ride-through criterion: see
 fleet_model.simulate (no angle deviation above pi, every angle deviation below 0.3 rad over the last second).
 """
+import os
 import numpy as np
 import fleet_model as fm
+T_SIM = float(os.environ.get('FLEET_T', '8.0'))
 
 
-def run_pairs(cases, pairs, T=8.0, dt=2.5e-4):
+def run_pairs(cases, pairs, T=None, dt=2.5e-4):
     """pairs: list of (case index, fault duration). Returns ok (bool array) in the same order."""
+    T = T_SIM if T is None else T
     B = len(pairs); N = cases[0]["H"].shape[0]
     xs = np.zeros((B, 4 * N)); P0 = np.zeros((B, N)); H = np.zeros((B, N)); D = np.zeros((B, N))
     Zf = np.zeros((B, N, N), complex); Vf = np.zeros((B, N), complex); Zp = np.zeros((B, N, N), complex); Vp = np.zeros((B, N), complex)
@@ -23,7 +26,7 @@ def run_pairs(cases, pairs, T=8.0, dt=2.5e-4):
     return ok
 
 
-def sim_cct(cases, tmax=0.4, coarse=0.02, res=0.001, T=8.0, dt=2.5e-4, chunk=2000):
+def sim_cct(cases, tmax=0.4, coarse=0.02, res=0.001, T=None, dt=2.5e-4, chunk=2000):
     def run(pairs):
         out = []
         for s in range(0, len(pairs), chunk):
