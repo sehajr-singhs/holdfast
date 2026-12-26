@@ -84,3 +84,7 @@ cd ../bench && python benchmark.py
 ```
 
 Apache 2.0. Sehaj Randhir Singh.
+
+## Phase jumps and frequency events
+
+`verify/phasejump.py` certifies the maximum grid phase jump in both directions with the energy certificate and checks soundness by simulation over the full grid. `verify/phasejump_ieee.py` compares the certified jump with the IEEE 2800-2022 phase jump requirement. `verify/freq_event.py` simulates grid frequency steps and ROCOF ramps; these are simulation only, not a certificate. See `RESULT_H3.md` for the tables and limits.
