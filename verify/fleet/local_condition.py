@@ -78,23 +78,32 @@ def _local_feas(As, Gs, Bs, Cs, CIs, DI, kk, boxes, Si, rho, sigma, beta, eps=1e
     return P.value, np.asarray(lam.value).reshape(-1)
 
 
-def solve_local(A, G, B, C, kk, CIlo, DI, boxes, sigma, beta=lf.BETA, rho_lo=-1e3, rho_hi=1e6, iters=20):
-    """Smallest passivity shortage rho for this sigma, by bisection on LMI feasibility (the LMI is monotone in rho:
-    a larger rho only adds a negative semidefinite term). Returns the feasible end of the bracket."""
+def solve_local(A, G, B, C, kk, CIlo, DI, boxes, sigma, beta=lf.BETA, rho_hi=1e6, iters=30):
+    """Smallest passivity shortage rho for this sigma (the LMI is monotone in rho: a larger rho only adds a negative
+    semidefinite term). Feasibility at rho_hi first; then the lower end is found by trying rho = 0, -1, -10, ..., -1e12;
+    then bisection. Returns the feasible end of the final bracket (or the floor -1e12 if that is still feasible)."""
     sv = np.array([1 / boxes[0][1], fm.W0 / (10 * boxes[0][1]), 1 / boxes[1][1], 1 / boxes[1][1]])
     S = np.diag(sv); Si = np.diag(1 / sv)
     args = (S @ A @ Si, S @ G, S @ B, C @ Si, CIlo @ Si, DI, kk, boxes, Si)
     sol = _local_feas(*args, rho_hi, sigma, beta)
     if sol is None:
-        return None, f"infeasible even at rho = {rho_hi}"
-    lo, hi = rho_lo, rho_hi
-    for _ in range(iters):
-        mid = 0.5 * (lo + hi)
-        r = _local_feas(*args, mid, sigma, beta)
-        if r is None: lo = mid
-        else: hi, sol = mid, r
+        return None, f"infeasible even at rho = {rho_hi:g}"
+    hi = rho_hi; lo = None
+    for r in [0.0] + [-10.0 ** k for k in range(13)]:
+        if r >= hi: continue
+        t = _local_feas(*args, r, sigma, beta)
+        if t is None: lo = r; break
+        hi, sol = r, t
+    floor = lo is None
+    if not floor:
+        for _ in range(iters):
+            mid = 0.5 * (lo + hi)
+            t = _local_feas(*args, mid, sigma, beta)
+            if t is None: lo = mid
+            else: hi, sol = mid, t
+            if hi - lo <= 1e-6 * max(1.0, abs(hi)): break
     Po = S @ (0.5 * (sol[0] + sol[0].T)) @ S
-    return dict(P=0.5 * (Po + Po.T), lam=sol[1], rho=hi), "optimal"
+    return dict(P=0.5 * (Po + Po.T), lam=sol[1], rho=hi, at_floor=floor), "optimal"
 
 
 def verify_local(A, G, B, C, kk, CIlo, DI, boxes, P, lam, rho, sigma, beta=lf.BETA):
@@ -169,7 +178,9 @@ if __name__ == "__main__":
                 sol, st = solve_local(*parts, sigma=s)
                 rec = dict(status=st)
                 if sol is not None:
-                    rec.update(rho=sol["rho"], proved=verify_local(*parts, sol["P"], sol["lam"], sol["rho"], s))
+                    # the LMI is monotone in rho, so the same P, lam prove any larger rho; prove a slightly larger one
+                    rp = sol["rho"] + 0.01 * abs(sol["rho"]) + 1e-6
+                    rec.update(rho_solver=sol["rho"], rho=rp, at_floor=sol["at_floor"], proved=verify_local(*parts, sol["P"], sol["lam"], rp, s))
                     rec["_P"] = sol["P"].tolist()
                 loc[key][str(s)] = rec
             print(key, {s: (round(v.get("rho", np.nan), 5), v.get("proved")) for s, v in loc[key].items()}, flush=True)
