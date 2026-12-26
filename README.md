@@ -69,6 +69,27 @@ runs), 50 of 50 ride through at the certified time and 50 of 50 at the certified
 `adapters/openibr/RESULT_openibr.md`. Requires a local OpenIBR clone with the harness patch from
 [openibr-ride-through](https://github.com/sehajr-singhs/openibr-ride-through).
 
+## Virtual HIL: the guard inside OpenIBR's EMT loop (`adapters/openibr/sil/`)
+
+Software in the loop at a fixed 50 us step. `sil_host.c` links OpenIBR's own test-harness plant (80 kHz network and converter)
+and its controller (5 kHz) from a local checkout, and runs the compiled C guard every 50 us behind a 12-bit ADC model with
+sensor noise, a 2-sample transport delay (also seen by OpenIBR's controller), and an online grid strength estimator (RLS with a
+worst-case error interval, needs a 0.1 pu reactive dither). The guard source is unchanged; its tables are regenerated from the
+OpenIBR certificate (`adapters/openibr/envelope_openibr.json`). Full tables and limits: `RESULT_SIL.md`.
+
+- Estimator, 40 runs (SCR 1.5 to 10, 5 seeds): the interval held the true SCR at every pre-fault step in 40 of 40 runs. The
+  point estimate reads the grid weaker than it is by 12 to 20% (mean) for SCR 1.5 to 5, and is within 1% at SCR 10. The
+  intervals are wide (SCR 3: 1.47 to 5.88 at worst), so the guard found no certified setting at SCR 1.5, 2 and 3.
+- Closed loop, 300 EMT runs (5 SCRs x 3 sags x 5 durations up to 0.6 s x 4 policies): every run rode through, under every
+  policy, including the unchecked tuner. The guard rejected the tuner's proposal in 60 of 75 runs. Guard admitted and slipped: 0.
+  The phasor certificate never predicted a ride-through that EMT missed; it is conservative against this EMT plant
+  (36 runs it did not cover still rode through). Slips only appear on 0 pu sags of 3 s, far beyond every certified time.
+- Timing on an x86 laptop (not a DSP): 28 to 38 TSC ticks (2.0 GHz TSC) per guard call at p50 after the timer overhead,
+  supervisory step p50 0.5 to 0.6 us (9 runs), guard object 928 bytes of code and 256 bytes of tables at -O2, no RAM.
+
+Build with `sh adapters/openibr/sil/build.sh` (needs `~/OpenIBR` on branch `harness/scripted-fault-sweeps`); OpenIBR is
+Apache 2.0, copyright 2025 Heron Power Electronics Company, and is linked at build time, not copied here.
+
 ## Learned layer
 
 `learn/policy.py` trains a small numpy MLP that maps estimated SCR to a proposed (H, D) setting from the certified grid, using `verify/model.simulate` on off-grid SCR values. `bench/benchmark_learned.py` compares the learned policy with the fixed setting, the test-list rule and the C guard, and runs an SCR estimation error sweep. See `RESULTS_learned.md` for the tables and limits.

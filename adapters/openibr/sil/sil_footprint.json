@@ -1,0 +1,90 @@
+{
+ "compiler": "gcc.exe (Rev8, Built by MSYS2 project) 15.2.0",
+ "target": "x86-64 (PE/COFF), not a DSP",
+ "flags": {
+  "_Os.o": "-std=c99 -Os",
+  "other": "-std=c99 -O2"
+ },
+ "note": ".rdata$zzz (compiler ident) is excluded from const data; .xdata/.pdata are Windows unwind tables",
+ "guard_source_sha256": {
+  "holdfast_guard.c": "9ca227b89e94337626137fa484b289f304f78ee9c692bd56bc33fd30a6bf7bcd",
+  "holdfast_guard.h": "ef179cedef14dfc23aae76b8656ed4ca09ffd74e693c2345df5da6ff27b938e0"
+ },
+ "objects": {
+  "holdfast_guard_openibr.o": {
+   "sections": {
+    ".text": 928,
+    ".data": 0,
+    ".bss": 0,
+    ".xdata": 24,
+    ".pdata": 24,
+    ".rdata": 256,
+    ".rdata$zzz": 48
+   },
+   "file_bytes": 2374,
+   "code_bytes": 928,
+   "const_data_bytes": 256,
+   "rw_data_bytes": 0
+  },
+  "holdfast_guard_openibr_Os.o": {
+   "sections": {
+    ".text": 576,
+    ".data": 0,
+    ".bss": 0,
+    ".xdata": 20,
+    ".pdata": 24,
+    ".rdata": 256,
+    ".rdata$zzz": 48
+   },
+   "file_bytes": 1988,
+   "code_bytes": 576,
+   "const_data_bytes": 256,
+   "rw_data_bytes": 0
+  },
+  "holdfast_guard_repo.o": {
+   "sections": {
+    ".text": 784,
+    ".data": 0,
+    ".bss": 0,
+    ".xdata": 24,
+    ".pdata": 12,
+    ".rdata": 768,
+    ".rdata$zzz": 48
+   },
+   "file_bytes": 2615,
+   "code_bytes": 784,
+   "const_data_bytes": 768,
+   "rw_data_bytes": 0
+  },
+  "holdfast_guard_repo_Os.o": {
+   "sections": {
+    ".text": 560,
+    ".data": 0,
+    ".bss": 0,
+    ".xdata": 20,
+    ".pdata": 24,
+    ".rdata": 768,
+    ".rdata$zzz": 48
+   },
+   "file_bytes": 2492,
+   "code_bytes": 560,
+   "const_data_bytes": 768,
+   "rw_data_bytes": 0
+  },
+  "sil_est.o": {
+   "sections": {
+    ".text": 4944,
+    ".data": 16,
+    ".bss": 0,
+    ".xdata": 124,
+    ".pdata": 48,
+    ".rdata": 208,
+    ".rdata$zzz": 48
+   },
+   "file_bytes": 6881,
+   "code_bytes": 4944,
+   "const_data_bytes": 208,
+   "rw_data_bytes": 16
+  }
+ }
+}
