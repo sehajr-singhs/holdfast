@@ -1,0 +1,14 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lllllll}
+\toprule
+\textbf{SCR error e} & \textbf{\begin{tabular}[b]{@{}l@{}}guarded\\fails\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}no setting at\\rated power\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}derated\\(proved)\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}derated sites that\\fail in simulation\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}still no\\proved power\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}true SCR outside\\the interval\end{tabular}} \\
+\midrule
+-0.30 & 0 & 3 & 0 & 0 & 3 & 5 \\
+-0.15 & 0 & 3 & 1 & 0 & 2 & 0 \\
++0.00 & 0 & 3 & 1 & 0 & 2 & 0 \\
++0.15 & 0 & 2 & 1 & 0 & 1 & 0 \\
++0.30 & 0 & 2 & 1 & 0 & 1 & 0 \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{bench/benchmark\_scr\_interval.json}}
+\end{center}

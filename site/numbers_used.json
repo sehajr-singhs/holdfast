@@ -1,0 +1,370 @@
+{
+ "sndSlips": {
+  "value": "0",
+  "source": "bench/cell3d_soundness.json"
+ },
+ "sndFaults": {
+  "value": "14,220",
+  "source": "bench/cell3d_soundness.json"
+ },
+ "silAdmSlip": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRuns": {
+  "value": "300",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "fpCode": {
+  "value": "928",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "fpTables": {
+  "value": "256",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "fpRam": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "benchGuardFails": {
+  "value": "0",
+  "source": "bench/benchmark.json"
+ },
+ "benchSites": {
+  "value": "5",
+  "source": "bench/benchmark.json"
+ },
+ "benchListFails": {
+  "value": "2",
+  "source": "bench/benchmark.json"
+ },
+ "benchGuardMeanH": {
+  "value": "1.88",
+  "source": "bench/benchmark.json"
+ },
+ "benchFixedMeanH": {
+  "value": "4.00",
+  "source": "bench/benchmark.json"
+ },
+ "benchGuardNoneScr": {
+  "value": "1.5",
+  "source": "bench/benchmark.json"
+ },
+ "benchTreqMs": {
+  "value": "40",
+  "source": "bench/benchmark.json"
+ },
+ "envSags": {
+  "value": "0.05, 0.3, 0.5",
+  "source": "verify/envelope.json"
+ },
+ "envViolations": {
+  "value": "0",
+  "source": "verify/envelope.json"
+ },
+ "envPoints": {
+  "value": "300",
+  "source": "verify/envelope.json"
+ },
+ "scrCells": {
+  "value": "80",
+  "source": "verify/cells3d.json"
+ },
+ "envScrLo": {
+  "value": "1.5",
+  "source": "verify/envelope.json"
+ },
+ "recheckSlips": {
+  "value": "0",
+  "source": "bench/cell3d_soundness_recheck.json"
+ },
+ "recheckFaults": {
+  "value": "14,424",
+  "source": "bench/cell3d_soundness_recheck.json"
+ },
+ "pLo": {
+  "value": "0.2",
+  "source": "verify/cells3d_p0.json"
+ },
+ "pHi": {
+  "value": "1.0",
+  "source": "verify/cells3d_p0.json"
+ },
+ "envTightMedian": {
+  "value": "0.82",
+  "source": "verify/envelope.json"
+ },
+ "tightMedian": {
+  "value": "0.50",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightMin": {
+  "value": "0.22",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightMax": {
+  "value": "0.77",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightAbove": {
+  "value": "0",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "tightSamples": {
+  "value": "300",
+  "source": "bench/cell3d_tightness.json"
+ },
+ "weakBandLo": {
+  "value": "6.4",
+  "source": "verify/cells3d.json"
+ },
+ "weakBandHi": {
+  "value": "18.2",
+  "source": "verify/cells3d.json"
+ },
+ "strongBandLo": {
+  "value": "20.4",
+  "source": "verify/cells3d.json"
+ },
+ "strongBandHi": {
+  "value": "59.0",
+  "source": "verify/cells3d.json"
+ },
+ "kernIdentical": {
+  "value": "360",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernBoxes": {
+  "value": "360",
+  "source": "verify/cellkern_check.json"
+ },
+ "kernValues": {
+  "value": "2,880",
+  "source": "verify/cellkern_check.json"
+ },
+ "guardChecks": {
+  "value": "426",
+  "source": "guard/test_guard.json"
+ },
+ "guardFailed": {
+  "value": "0",
+  "source": "guard/test_guard.json"
+ },
+ "nsRangePoint": {
+  "value": "181",
+  "source": "guard/test_guard.json"
+ },
+ "nsDerateAny": {
+  "value": "1999",
+  "source": "guard/test_guard.json"
+ },
+ "fpCodeOs": {
+  "value": "576",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "reproSame": {
+  "value": "3",
+  "source": "bench/repro_check.json"
+ },
+ "reproN": {
+  "value": "3",
+  "source": "bench/repro_check.json"
+ },
+ "mlpHidden": {
+  "value": "8",
+  "source": "learn/policy.json"
+ },
+ "mlpActions": {
+  "value": "20",
+  "source": "learn/policy.json"
+ },
+ "mlpTrain": {
+  "value": "25",
+  "source": "learn/policy.json"
+ },
+ "learnedFails": {
+  "value": "1",
+  "source": "bench/benchmark_learned.json"
+ },
+ "learnedGuardFails": {
+  "value": "0",
+  "source": "bench/benchmark_learned.json"
+ },
+ "sweepErr": {
+  "value": "30",
+  "source": "bench/benchmark_scr_interval.json"
+ },
+ "sweepMaxFails": {
+  "value": "0",
+  "source": "bench/benchmark_scr_interval.json"
+ },
+ "silPlantKhz": {
+  "value": "80",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silCtrlKhz": {
+  "value": "5",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silStepUs": {
+  "value": "50",
+  "source": "adapters/openibr/sil/sil_host.c"
+ },
+ "silAdcBits": {
+  "value": "12",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDelay": {
+  "value": "2",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDelayUs": {
+  "value": "100",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDither": {
+  "value": "0.1",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "silDitherHz": {
+  "value": "3",
+  "source": "adapters/openibr/sil/sil_closed.json"
+ },
+ "rpRide": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpN": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginRide": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginN": {
+  "value": "50",
+  "source": "adapters/openibr/replay.json"
+ },
+ "rpMarginS": {
+  "value": "0.1",
+  "source": "adapters/openibr/replay.json"
+ },
+ "estCovered": {
+  "value": "40",
+  "source": "adapters/openibr/sil/sil_estimator.json"
+ },
+ "estRuns": {
+  "value": "40",
+  "source": "adapters/openibr/sil/sil_estimator.json"
+ },
+ "silRide": {
+  "value": "300",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRej": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "silRejN": {
+  "value": "75",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvRideFail": {
+  "value": "0",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvRideRide": {
+  "value": "144",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "cvNotRide": {
+  "value": "36",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "estBiasLo": {
+  "value": "12",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "estBiasHi": {
+  "value": "20",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "estThreeLo": {
+  "value": "1.47",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "estThreeHi": {
+  "value": "5.88",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longSlipTf": {
+  "value": "3",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longSlips": {
+  "value": "14",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "longRuns": {
+  "value": "60",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmNetLo": {
+  "value": "28",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmNetHi": {
+  "value": "38",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmGhz": {
+  "value": "2.00",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepLo": {
+  "value": "0.5",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmStepHi": {
+  "value": "0.6",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "tmRuns": {
+  "value": "9",
+  "source": "adapters/openibr/sil/sil_summary.json"
+ },
+ "ieeeReq": {
+  "value": "25",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeBothOk": {
+  "value": "9",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeN": {
+  "value": "15",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeePosBelow": {
+  "value": "1",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "ieeeNegBelow": {
+  "value": "6",
+  "source": "verify/phasejump_ieee.json"
+ },
+ "pjMargin": {
+  "value": "0.5",
+  "source": "verify/phasejump.json"
+ },
+ "pjPoints": {
+  "value": "300",
+  "source": "verify/phasejump.json"
+ },
+ "pjSlips": {
+  "value": "0",
+  "source": "verify/phasejump.json"
+ }
+}

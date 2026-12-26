@@ -1,0 +1,15 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lllll}
+\toprule
+\textbf{check} & \textbf{samples} & \textbf{faults simulated} & \textbf{slips} & \textbf{bracket violations} \\
+\midrule
+off-grid SCR point, rated power & 1000 & 3,000 & 0 & 0 \\
+SCR interval, 5 SCR values per interval & 300 (284 proved) & 4,260 & 0 & 0 \\
+derate, any (H, D) & 300 (255 proved) & 2,295 & 0 & 0 \\
+derate, fixed (H, D) & 300 (185 proved) & 1,665 & 0 & 0 \\
+power table directly & 1000 & 3,000 & 0 & 0 \\
+total &  & 14,220 & 0 &  \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{bench/cell3d\_soundness.json}}
+\end{center}

@@ -1,0 +1,278 @@
+% Holdfast engineering whitepaper.
+% Every number is a macro from gen/numbers.tex, written by make_numbers.py from the repo's result JSON.
+% Build: python make_numbers.py && pdflatex main.tex && pdflatex main.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.95]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{acc}{HTML}{2353D8}
+\definecolor{accsoft}{HTML}{EEF2FD}
+\definecolor{ink3}{HTML}{8A8A8A}
+\definecolor{ink2}{HTML}{555555}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\titleformat{\section}{\large\bfseries}{\color{acc}\thesection}{10pt}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\color{acc}\thesubsection}{8pt}{}
+\titlespacing*{\section}{0pt}{16pt}{4pt}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+
+\newif\iffleetdone
+\newif\ifjointdone
+\input{gen/numbers.tex}
+\input{gen/pending.tex}
+
+\newcommand{\factbox}[2]{\begin{minipage}[t]{0.235\linewidth}\raggedright{\Large #1}\\[1pt]{\footnotesize\color{ink2} #2}\end{minipage}}
+
+\begin{document}
+
+{\color{acc}\small\bfseries ENGINEERING WHITEPAPER \quad\color{ink3} December 2026, draft}\\[6pt]
+{\LARGE\bfseries Holdfast: certified control for grid-forming inverters,\\[2pt] from the proof to the firmware loop}\\[8pt]
+{\normalsize Sehaj Randhir Singh \quad\color{ink3}\href{https://github.com/sehajr-singhs/holdfast}{github.com/sehajr-singhs/holdfast}}
+
+\vspace{6pt}
+\noindent\rule{\linewidth}{0.6pt}
+
+\noindent
+\factbox{\hfsndSlips{} slips}{in \hfsndFaults{} faults simulated at the proved time minus 1\,ms, through the C guard}\hfill
+\factbox{\hfsilAdmSlip{} slipped}{of the settings the guard admitted, in \hfsilRuns{} EMT runs inside OpenIBR's loop}\hfill
+\factbox{\hffpCode{} bytes}{of guard code, \hffpTables{} bytes of tables, \hffpRam{} bytes of RAM, no heap}\hfill
+\factbox{\hfbenchGuardFails{} of \hfbenchSites}{sites fail with the guard, against \hfbenchListFails{} of \hfbenchSites{} for test-list tuning}
+
+\noindent\rule{\linewidth}{0.4pt}
+
+\paragraph{Summary.}
+Holdfast is a control stack for grid-forming inverters. An offline proof says which faults a controller setting rides through. A generated C99 guard enforces that proof at runtime. A tuner proposes settings, and the guard decides whether they are allowed. The loop has been run inside the EMT test harness of Heron Power's open-source OpenIBR firmware \cite{openibr}, with ADC quantization, sensor noise, transport delay and an online grid strength estimator.
+This paper says exactly what is proved, what is only simulated, and what is missing.
+Status: research prototype. The proofs use a phasor model of one inverter. EMT is used for validation. There is no hardware result.
+
+\section{The problem}
+Batteries and solar connect to the grid through inverters. Grid-forming inverters hold voltage and frequency the way synchronous generators did. When a fault hits, the inverter has to ride through it: stay synchronized, limit its current, and recover.
+
+Today an inverter setting is approved by passing a fixed list of simulated faults. The list says those cases passed. It says nothing about the cases between them. The failures that matter sit in those gaps: deep sags, weak grids, and the moment the current limiter engages. Every new site or setting change means another study.
+
+\section{Why test-list approval fails}
+Adaptive tuning breaks the test-list model. A tuner that sets inertia $H$ and damping $D$ for the grid it sees can look perfect on the list it was fitted to and still fail elsewhere.
+
+The repo's benchmark (\texttt{bench/benchmark.py}) makes this concrete. Its \hfbenchSites{} sites span the grid strength range. The required ride-through time is \hfbenchTreqMs\,ms on all \hfenvNSags{} sag depths. Three policies choose $(H, D)$ per site:
+\begin{itemize}
+\item One fixed setting for every site fails \hfbenchFixedFails{} of \hfbenchSites{} sites, with mean $H$ = \hfbenchFixedMeanH\,s.
+\item A rule tuned on the shallow sag only fails \hfbenchListFails{} of \hfbenchSites{} sites on the deep sags, with mean $H$ = \hfbenchListMeanH\,s.
+\item The same rule behind the Holdfast guard fails \hfbenchGuardFails{}, with mean $H$ = \hfbenchGuardMeanH\,s. At SCR \hfbenchGuardNoneScr{} it reports that no certified setting exists. That site needs power curtailment or a different mode.
+\end{itemize}
+The test-list rule is not wrong on its list. It is wrong off it. A certificate covers the whole box of settings and faults, so the gaps are covered by construction.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.86\linewidth]{figs/f3_benchmark.pdf}
+\caption{Rule benchmark, \hfbenchSites{} sites, required ride-through \hfbenchTreqMs\,ms. Source: \texttt{bench/benchmark.json}.}
+\end{figure}
+
+\section{The stack}
+Figure~\ref{fig:arch} shows the six stages. The proof runs offline, once per design. Its result is compiled into C tables. At runtime the tuner proposes and the guard admits, steps to the next setting, or returns a power ceiling.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  font=\sffamily\footnotesize, node distance=6mm,
+  box/.style={draw, rounded corners=2pt, align=left, inner sep=5pt, text width=#1},
+  box/.default=3.2cm,
+  acc/.style={box=#1, draw=acc, fill=accsoft, line width=1pt},
+  pend/.style={box=#1, draw=ink3, dashed, text=ink3},
+  ar/.style={-{Latex[length=2mm]}, semithick},
+  lane/.style={font=\sffamily\scriptsize\color{ink3}}]
+\node[box=6.0cm] (proof) {\textbf{\color{acc}1}\ \textbf{Proof}\\energy certificate with basin condition, interval branch and bound, continuous SCR cells, power ceiling};
+\node[box=3.6cm, right=12mm of proof] (gen) {\textbf{\color{acc}2}\ \textbf{Generated C99 guard}\\tables from the proofs, no heap};
+\node[lane, above=1mm of proof.north west, anchor=south west] {OFFLINE, ONCE PER DESIGN};
+\node[box=2.3cm, below=15mm of proof.south west, anchor=north west] (est) {\textbf{Estimator}\\SCR interval};
+\node[box=2.6cm, right=5mm of est] (tun) {\textbf{\color{acc}3}\ \textbf{Tuner}\\proposes $(H, D)$};
+\node[acc=3.6cm] at (gen |- tun) (grd) {\textbf{Guard}\\admit, step, or power ceiling};
+\node[box=2.6cm, right=5mm of grd] (oib) {\textbf{OpenIBR firmware}\\controller \hfsilCtrlKhz\,kHz\\EMT plant \hfsilPlantKhz\,kHz};
+\draw[ar] (proof) -- (gen);
+\draw[ar] (gen) -- node[right, font=\sffamily\scriptsize]{tables} (grd);
+\draw[ar] (est) -- (tun); \draw[ar] (tun) -- (grd); \draw[ar] (grd) -- (oib);
+\draw[ar] (oib.south) -- ++(0,-5mm) -| node[pos=0.25, below, font=\sffamily\scriptsize]{\hfsilAdcBits-bit ADC, noise, \hfsilDelay-sample delay} (est.south);
+\node[draw=ink3, dotted, rounded corners=4pt, fit=(est)(oib), inner sep=4mm, yshift=-2mm, minimum height=2.4cm] (hil) {};
+\node[lane, above=0mm of hil.north west, anchor=south west] {RUNTIME, EVERY \hfsilStepUs\,US: \textbf{\color{acc}4} VIRTUAL HIL INSIDE OPENIBR'S EMT LOOP};
+\iffleetdone
+\node[box=6.0cm, below=9mm of hil.south west, anchor=north west] (fleet) {\textbf{\color{acc}5}\ \textbf{Fleet}\\multi-inverter certificate, Section~\ref{sec:fleet}};
+\else
+\node[pend=6.0cm, below=9mm of hil.south west, anchor=north west] (fleet) {\textbf{5}\ \textbf{Fleet}\\multi-inverter certificate: pending};
+\fi
+\node[box=6.6cm, right=6mm of fleet] (codes) {\textbf{\color{acc}6}\ \textbf{Grid codes}\\IEEE 2800 phase jump certified per point;\\joint certificate: \ifjointdone see Section~\ref{sec:codes}\else pending\fi};
+\end{tikzpicture}
+\caption{Architecture. The guard is the only path from a proposal to the firmware. Dashed boxes are pending and fill in from their result files when those exist.}
+\label{fig:arch}
+\end{figure}
+
+\section{Proofs: what exactly is proved}
+
+\subsection{Model}
+The inverter is a virtual synchronous machine against a Thevenin grid, in phasor (RMS) form (\texttt{verify/model.py}):
+\begin{equation}
+\dot\delta = \omega_0\, w, \qquad 2H\,\dot w = P_0 - P(\delta) - D\,w,
+\end{equation}
+with $\omega_0 = 2\pi\cdot\hfmodelHz$\,rad/s. An internal EMF $E = \hfmodelE$\,pu sits behind a virtual reactance $X_V = \hfmodelXv$\,pu. The grid is $V_g$ behind $R + jX_g$ with $R = \hfmodelR$\,pu and $X_g = 1/\mathrm{SCR}$. A circular current limiter keeps $|I| \le \hfmodelImax$\,pu by growing the virtual reactance. A fault sags $V_g$ to a depth $V_f$ for a time $T_f$.
+
+\subsection{Energy certificate with the basin condition}
+After the fault clears, the energy
+\begin{equation}
+W(\delta, w) = H w^2 + V(\delta), \qquad V(\delta) = \frac{1}{\omega_0}\int_{\delta_s}^{\delta} \big(P(s) - P_0\big)\, ds,
+\end{equation}
+cannot increase, since $\dot W = -D w^2 \le 0$. A clearing state is certified if $W < W(\delta_u, 0)$ and $\delta_s - 2\pi < \delta < \delta_u$, where $\delta_s$ and $\delta_u$ are the stable and unstable post-fault equilibria. This is the classical direct method for transient stability \cite{chiang,khalil}. The second condition is the basin condition. Without it, a state that has already passed $\delta_u$ can show a low energy and be wrongly certified.
+
+\subsection{From points to boxes}
+A point certificate covers one setting. Holdfast proves boxes instead.
+\begin{itemize}
+\item \textbf{Fault-on enclosure.} The fault-on trajectory is enclosed by validated first-order interval integration, with $H$, $D$, $X_g$ and $P_0$ as intervals (step \hfcellsDtMs\,ms, cap \hfcellsCapMs\,ms).
+\item \textbf{Post-fault check.} The energy condition is checked on the whole enclosure at every step, with $V$ taken against a lower bound of $P - P_0$ over the whole $X_g$ and $P_0$ box.
+\item \textbf{Initial state.} The pre-fault equilibrium is an angle interval that brackets it for every member of the box.
+\item \textbf{Branch and bound.} $H$ and $D$ are split until the check passes.
+\item \textbf{Float edges.} Each proof runs on the cell inflated by a relative \hfcellsInflation{} in $X_g$ and $P_0$, so the guard's float tables stay inside what was proved.
+\end{itemize}
+The statement proved for a box is: for every parameter point in the box, every sag depth (\hfenvSags\,pu) and every fault up to $T$ long, the angle never reaches the bound $u_{lo}$ after clearing, where $u_{lo}$ is at or below the unstable equilibrium of every member.
+
+\subsection{Coverage}
+\begin{itemize}
+\item \textbf{Grid points} (\texttt{verify/envelope.py}). \hfenvPoints{} points: SCR \hfenvScrLo{} to \hfenvScrHi, $H$ \hfenvHLo{} to \hfenvHHi\,s, $D$ \hfenvDLo{} to \hfenvDHi, \hfenvNSags{} sags. A fault 1\,ms shorter than every certified time was simulated: \hfenvViolations{} violations. The certified time is a median \hfenvTightMedian{} of the simulated limit.
+\item \textbf{(H, D) cells at grid SCR} (\texttt{verify/cells.py}). \hfcellsN{} cells. The proved value is a median \hfcellsMedianPct\% of the corner minimum (range \hfcellsMinPct\% to \hfcellsMaxPct\%). Through the C guard: \hfcellSndFaults{} faults, \hfcellSndSlips{} slips.
+\item \textbf{Continuous SCR} (\texttt{verify/cells3d.py}). SCR is a proof dimension: \hfscrCells{} SCR cells (\hfscrSub{} per grid interval) cover SCR \hfenvScrLo{} to infinity, times \hfhdCells{} $(H, D)$ cells, \hfcellsBoxes{} boxes. In the weakest SCR band the proved time is \hfweakBandLo{} to \hfweakBandHi\,ms depending on the $(H, D)$ cell; in the strongest it is \hfstrongBandLo{} to \hfstrongBandHi\,ms.
+\item \textbf{Power ceiling.} A second table adds $P_0$ cells from \hfpLo{} to \hfpHi\,pu (\hfpowerBoxes{} boxes). It gives the largest proved pre-fault power for a required time.
+\end{itemize}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.8\linewidth]{figs/f5_scr_cells.pdf}
+\caption{Proved ride-through per SCR cell for four inertia cells. Each value holds for every SCR, $H$ and $D$ inside its cell and all \hfenvNSags{} sags. Source: \texttt{verify/cells3d.json}.}
+\end{figure}
+
+\subsection{Checks on the proofs}
+\begin{itemize}
+\item Soundness through the compiled guard: \hfsndFaults{} faults at the proved time minus 1\,ms, \hfsndSlips{} slips (Table~\ref{tab:snd}). An independent recheck with a new seed and a guard rebuilt from source: \hfrecheckFaults{} faults, \hfrecheckSlips{} slips.
+\item Tightness: at \hftightSamples{} random off-grid points, the proved value is a median \hftightMedian{} of the simulated limit (range \hftightMin{} to \hftightMax). Proved values above the simulated limit: \hftightAbove.
+\item Against the old guard, which snapped SCR down to a grid value with an unproved number, the proved value over \hfsnapSamples{} random settings is a median \hfsnapMedian{} times the old value (range \hfsnapMin{} to \hfsnapMax), lower in \hfsnapBelow{} cases.
+\item The C port of the box integrator gives exactly the Python values: \hfkernIdentical{} of \hfkernBoxes{} random boxes and all \hfkernValues{} rated-table values (\hfkernPySec\,s in Python, \hfkernCSec\,s in C).
+\end{itemize}
+
+\subsection{What is not proved}
+That each member of a box has a single equilibrium crossing inside the pre-fault bracket. It held at every simulated point, but that is sampling. Float rounding is not directed. SCR below \hfenvScrLo{} and $P_0$ below \hfpLo\,pu are not covered.
+
+\section{The guard}
+The verifier exports its proofs as C tables. \texttt{guard/holdfast\_guard.c} is C99 with no heap and no recursion.
+\begin{itemize}
+\item \texttt{hf\_guard\_admit\_range(scr\_lo, scr\_hi, H, D, t\_req)} admits only if every SCR in the interval is covered and the minimum proved time over the overlapping cells is at least \texttt{t\_req}. It returns that time and a \texttt{proved} flag.
+\item \texttt{hf\_guard\_derate} returns the largest proved pre-fault power and a setting when nothing is admitted at rated power, so the inverter can derate instead of trip.
+\item The old snap-down path is kept as \texttt{hf\_guard\_admit\_snap}, so published results reproduce: \hfreproSame{} of \hfreproN{} published benchmark outputs are byte-identical.
+\end{itemize}
+Unit tests: \hfguardChecks{} checks, \hfguardFailed{} failed. Timing per decision on a laptop is \hfnsRangePoint{} to \hfnsDerateAny\,ns depending on the call (Table~\ref{tab:guardtime}). That is x86 under Windows, not an embedded timing claim. Built with OpenIBR's tables for the virtual HIL, the guard object is \hffpCode{} bytes of code at \texttt{-O2} (\hffpCodeOs{} at \texttt{-Os}), \hffpTables{} bytes of tables and \hffpRam{} bytes of RAM.
+
+\section{The tuner}
+The tuner proposes and is never trusted. Two tuners exist. One is the test-list rule above. The other is a small learned policy (\texttt{learn/policy.py}): an MLP with \hfmlpHidden{} hidden units that picks one of \hfmlpActions{} grid settings from the estimated SCR, trained on \hfmlpTrain{} SCR values. Unchecked it fails \hflearnedFails{} site; behind the guard it fails \hflearnedGuardFails{} (Table~\ref{tab:learned}).
+
+The guard is only as good as the SCR interval it is given. With the estimate off by up to \hfsweepErr\% either way and the guard requiring the whole interval, the most guarded failures in any row of the sweep is \hfsweepMaxFails{} (Table~\ref{tab:sweep}). Sites with nothing proved at rated power derate to a proved power or report that none exists.
+
+\section{Evidence in the OpenIBR EMT loop}
+
+\subsection{Certificate for OpenIBR's machine model, replayed in EMT}
+The same certificate was built for OpenIBR's machine model through a corrected phasor model: \hfoibPoints{} settings ($H \in \{\hfoibH\}$\,s, $D \in \{\hfoibD\}$, SCR $\in \{\hfoibScr\}$, \hfoibNVF{} sags, \hfoibNP{} power levels). Certified times range \hfoibCctLo{} to \hfoibCctHi\,s; \hfoibCapped{} sit at the top of the scan. \hfrpPoints{} points were replayed in OpenIBR's own C test harness (\hfrpRuns{} EMT runs): \hfrpRide{} of \hfrpN{} ride through at the certified time and \hfrpMarginRide{} of \hfrpMarginN{} at the certified time plus \hfrpMarginS\,s.
+
+\subsection{Virtual HIL setup}
+\texttt{adapters/openibr/sil/sil\_host.c} links OpenIBR's test-harness plant (\hfsilPlantKhz\,kHz network and converter) and its controller (\hfsilCtrlKhz\,kHz) from a local checkout. The compiled guard runs every \hfsilStepUs\,$\mu$s behind:
+\begin{itemize}
+\item a \hfsilAdcBits-bit ADC model with Gaussian sensor noise ($\sigma$ = \hfsilNoise\,pu on V and I);
+\item a \hfsilDelay-sample transport delay (\hfsilDelayUs\,$\mu$s), also seen by OpenIBR's controller;
+\item an online SCR estimator: recursive least squares with a worst-case error interval. It needs a \hfsilDither\,pu reactive dither at \hfsilDitherHz\,Hz.
+\end{itemize}
+The guard source is unchanged. Its tables are regenerated from the OpenIBR certificate. The required ride-through time in this study is \hfsilTreq\,s.
+
+\subsection{Results}
+\begin{itemize}
+\item \textbf{Estimator.} The interval held the true SCR at every pre-fault step in \hfestCovered{} of \hfestRuns{} runs. Its bound is empirical: it assumes equation errors stay below \hfestKappa{} times the largest fit residual. The point estimate reads the grid \hfestBiasLo{} to \hfestBiasHi\% weaker than it is up to SCR 5, and is off by \hfestTopErr\% at SCR \hfestTopScr. The interval is wide (at SCR 3, as wide as \hfestThreeLo{} to \hfestThreeHi), so the guard often finds no certified setting.
+\item \textbf{Closed loop.} \hfsilRuns{} EMT runs, \hfsilRide{} rode through, under every policy including the unchecked tuner. The guard rejected the tuner's proposal in \hfsilRej{} of \hfsilRejN{} runs. Admitted and slipped: \hfsilAdmSlip.
+\item \textbf{Certificate against EMT.} Certificate said ride and EMT rode: \hfcvRideRide. Certificate said ride and EMT failed: \hfcvRideFail. Not certified and EMT rode: \hfcvNotRide. No certificate (SCR below the table): \hfcvNone. The disagreement is only in the conservative direction.
+\item \textbf{Long sags.} No run in the main sweep slipped, so 0\,pu sags far beyond every certified time were added. Slips appear only at \hflongSlipTf\,s: \hflongSlips{} of \hflongRuns{} runs, \hflongAdmSlip{} of them with a guard-admitted setting.
+\item \textbf{Timing} (x86 laptop, not a DSP). \hftmNetLo{} to \hftmNetHi{} TSC ticks per guard call at p50 after timer overhead (\hftmGhz\,GHz TSC), supervisory step p50 \hftmStepLo{} to \hftmStepHi\,$\mu$s over \hftmRuns{} runs. The estimator state is \hfestStateBytes{} bytes, too large for many DSPs as written.
+\end{itemize}
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.78\linewidth]{figs/f6_estimator.pdf}
+\caption{Online estimator against the exact harness SCR. Source: \texttt{adapters/openibr/sil/sil\_summary.json}.}
+\end{figure}
+
+\section{Grid codes}\label{sec:codes}
+A grid phase jump of size $\theta$ moves $\delta$ to $\delta + \theta$ with $w$ unchanged. With $w = 0$ the energy is $V(\delta_s + \theta)$, so the jump is certified when $V(\delta_s + \theta) < V(\delta_u)$ and the angle stays in the basin. The result does not depend on $H$ or $D$.
+
+Against the IEEE 2800-2022 \cite{ieee2800} requirement of \hfieeeReq{} degrees, \hfieeeBothOk{} of \hfieeeN{} operating points meet it in both directions. The positive direction falls short at \hfieeePosBelow{} point and the negative direction at \hfieeeNegBelow, mostly at rated power (Table~\ref{tab:ieee}). Jumps of the certified maximum minus \hfpjMargin{} degrees were simulated at \hfpjPoints{} points per direction: \hfpjSlips{} slips. Frequency steps and ramps are simulated only, not certified (\hffreqT\,s runs, Table~\ref{tab:freq}).
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.86\linewidth]{figs/f7_phasejump.pdf}
+\caption{Certified maximum phase jump. Source: \texttt{verify/phasejump.json}.}
+\end{figure}
+
+\ifjointdone
+\subsection{Joint IEEE 2800 certificate}
+\pendingjointdone
+\fi
+
+\iffleetdone
+\section{Fleet certificate}\label{sec:fleet}
+\pendingfleetdone
+\fi
+
+\section{Results tables}
+Every table is generated from the JSON file named under it.
+
+\begin{table}[h]\caption{Rule benchmark.}\input{gen/tab_bench.tex}\end{table}
+\begin{table}[h]\caption{Learned policy.}\label{tab:learned}\input{gen/tab_learned.tex}\end{table}
+\begin{table}[h]\caption{SCR estimation error, learned policy behind the interval guard.}\label{tab:sweep}\input{gen/tab_sweep.tex}\end{table}
+\begin{table}[h]\caption{Soundness of the SCR cells through the C guard, at the proved time minus 1\,ms.}\label{tab:snd}\input{gen/tab_soundness.tex}\end{table}
+\begin{table}[h]\caption{Proved ride-through at rated power [ms], minimum over each SCR band.}\input{gen/tab_rated.tex}\end{table}
+\begin{table}[h]\caption{Largest proved power cell [pu] per SCR band and required time.}\input{gen/tab_ceiling.tex}\end{table}
+\begin{table}[h]\caption{Guard time per decision (laptop, x86).}\label{tab:guardtime}\input{gen/tab_guardtime.tex}\end{table}
+\begin{table}[h]\caption{Guard and estimator object size (gcc, x86-64).}\input{gen/tab_footprint.tex}\end{table}
+\begin{table}[h]\caption{Closed loop inside OpenIBR's EMT loop.}\input{gen/tab_silTotals.tex}\end{table}
+\begin{table}[h]\caption{Online SCR estimator against the exact harness SCR.}\input{gen/tab_estimator.tex}\end{table}
+\begin{table}[h]\caption{Phase jump against IEEE 2800-2022.}\label{tab:ieee}\input{gen/tab_ieee.tex}\end{table}
+\begin{table}[h]\caption{Frequency events (simulation, not a certificate).}\label{tab:freq}\input{gen/tab_freq.tex}\end{table}
+
+\clearpage
+\section{Limits}
+Copied from the repository README at build time. Section references point to the README.
+{\sloppy\input{gen/limits.tex}}
+Further limits of the virtual HIL: it is software in the loop on a PC, not hardware in the loop. It uses one inverter on OpenIBR's own test network with balanced sags only, and one seed in the fault sweep.
+
+\section{Roadmap}
+\begin{enumerate}
+\iffleetdone\else\item \textbf{Fleet.} One certificate for several inverters on a network, built from per-inverter certificates.\fi
+\ifjointdone\else\item \textbf{Joint grid-code certificate.} Sags, phase jumps and frequency events covered together, and proofs for models with a voltage loop.\fi
+\item \textbf{Estimator.} A provable SCR interval, a smaller point-estimate bias, and a state small enough for a DSP.
+\item \textbf{Embedded timing.} Measure the guard and estimator on a C2000-class target.
+\item \textbf{Wider models.} Unbalanced faults and cell proofs for OpenIBR's machine model, so the guard can admit settings between grid points there too.
+\item \textbf{Bench.} A low-voltage inverter running the guard, so the envelope is measured on hardware.
+\end{enumerate}
+
+\section*{Credits and related work}
+\small
+OpenIBR is Heron Power's open-source grid-forming inverter firmware (Apache 2.0, copyright 2025 Heron Power Electronics Company); Holdfast links it at build time and does not copy it. The related study \href{https://github.com/sehajr-singhs/gfm-ride-through-generalization}{gfm-ride-through-generalization} states in its README: ``Part of my research collaboration with Dr.\ Ulrich M\"unz's Advanced Control and Optimization group at Siemens Technology (Princeton). I proposed the project; they advise it. The code and results here are mine and use a public pilot inverter model only: no Siemens or vendor models, code or data.''
+
+\begin{thebibliography}{9}\small
+\bibitem{khalil} H. K. Khalil, \emph{Nonlinear Systems}, 3rd ed. Prentice Hall, 2002.
+\bibitem{chiang} H.-D. Chiang, \emph{Direct Methods for Stability Analysis of Electric Power Systems}. Wiley, 2011.
+\bibitem{ieee2800} IEEE Std 2800-2022, \emph{IEEE Standard for Interconnection and Interoperability of Inverter-Based Resources (IBRs) Interconnecting with Associated Transmission Electric Power Systems}.
+\bibitem{openibr} Heron Power, OpenIBR, \url{https://github.com/HeronPower/OpenIBR}.
+\end{thebibliography}
+
+\end{document}

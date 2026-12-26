@@ -1,0 +1,13 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{llllllll}
+\toprule
+\textbf{policy} & \textbf{runs} & \textbf{ride through} & \textbf{slip} & \textbf{PWM trip} & \textbf{not settled} & \textbf{\begin{tabular}[b]{@{}l@{}}no certified\\setting\end{tabular}} & \textbf{\begin{tabular}[b]{@{}l@{}}settings\\used\end{tabular}} \\
+\midrule
+fixed (OpenIBR default) & 75 & 75 & 0 & 0 & 0 & 0 & (2.5, 2) \\
+test-list tuner, unchecked & 75 & 75 & 0 & 0 & 0 & 0 & (1, 1) \\
+tuner + guard, estimated SCR interval & 75 & 75 & 0 & 0 & 0 & 45 & (1, 1), (1, 4), (2.5, 2) \\
+tuner + guard, true SCR & 75 & 75 & 0 & 0 & 0 & 30 & (1, 1), (1, 2), (1, 4), (2.5, 2) \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{adapters/openibr/sil/sil\_summary.json}}
+\end{center}

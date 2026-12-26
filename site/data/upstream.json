@@ -1,0 +1,61 @@
+{
+ "fetched": "2026-12-26",
+ "items": [
+  {
+   "number": 22,
+   "state": "OPEN",
+   "title": "Fix k_inertia units in the tuning guide",
+   "url": "https://github.com/HeronPower/OpenIBR/pull/22",
+   "repo": "HeronPower/OpenIBR",
+   "kind": "pr"
+  },
+  {
+   "number": 25,
+   "state": "OPEN",
+   "title": "Doc 1: note that the rotor's electrical power is taken before current limiting",
+   "url": "https://github.com/HeronPower/OpenIBR/pull/25",
+   "repo": "HeronPower/OpenIBR",
+   "kind": "pr"
+  },
+  {
+   "number": 26,
+   "state": "OPEN",
+   "title": "Test harness: optional scripted sweep mode via environment variables",
+   "url": "https://github.com/HeronPower/OpenIBR/pull/26",
+   "repo": "HeronPower/OpenIBR",
+   "kind": "pr"
+  },
+  {
+   "number": 24,
+   "state": "OPEN",
+   "title": "Doc 2: with the damper washout, raising k_damp past ~2 pu/Hz lowers damping of the slow mode",
+   "url": "https://github.com/HeronPower/OpenIBR/issues/24",
+   "repo": "HeronPower/OpenIBR",
+   "kind": "issue"
+  },
+  {
+   "number": 1780,
+   "state": "OPEN",
+   "title": "Add IEEE 57-bus power flow validation case",
+   "url": "https://github.com/PowerGridModel/power-grid-model/pull/1780",
+   "repo": "PowerGridModel/power-grid-model",
+   "kind": "pr"
+  },
+  {
+   "number": 1784,
+   "state": "OPEN",
+   "title": "Add IEEE 118-bus state estimation validation cases with exact measurements (with and without voltage angles)",
+   "url": "https://github.com/PowerGridModel/power-grid-model/pull/1784",
+   "repo": "PowerGridModel/power-grid-model",
+   "kind": "pr"
+  },
+  {
+   "number": 1782,
+   "state": "OPEN",
+   "title": "[IMPROVEMENT] Iterative linear state estimation needs ~290 iterations on IEEE 118 without voltage angle measurements",
+   "url": "https://github.com/PowerGridModel/power-grid-model/issues/1782",
+   "repo": "PowerGridModel/power-grid-model",
+   "kind": "issue"
+  }
+ ]
+}

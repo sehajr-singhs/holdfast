@@ -1,0 +1,7 @@
+\begin{itemize}
+\item The proofs use a phasor model of one generic inverter against a Thevenin grid. EMT is used for validation only (the virtual HIL section below runs the guard inside OpenIBR's EMT loop); there are no unbalanced-fault proofs, and phase jumps are certified separately (\texttt{verify/phasejump.py}).
+\item The C guard uses the proved cell values (\texttt{guard/holdfast\_cells\_autogen.h}, from \texttt{verify/export\_cells.py}), so any (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the next grid value with \texttt{proved = 0}, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by the 3-D cells (see the P1 section below); the old behaviour is kept as \texttt{hf\_guard\_admit\_snap}.
+\item The benchmark's adaptive policy is a rule; the learned policy is in \texttt{learn/} (see below).
+\item The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval really contains the true SCR. The SIL estimator (\texttt{adapters/openibr/sil/sil\_est.c}) gives such an interval, but its bound is empirical (1.5 times the largest fit residual), its point estimate is biased low by 12 to 20\% for SCR 1.5 to 5, and its state is too large for many DSPs as written.
+\item Not proved: that each member has a single equilibrium crossing inside the pre-fault bracket (checked at every simulated point, 0 violations). Rounding is not directed. SCR below 1.5 and P0 below 0.2 pu are not covered.
+\end{itemize}
