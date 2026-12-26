@@ -8,9 +8,12 @@ Jacobian on the segment lies in the hull of both pieces), every output component
 where [lo, hi] are interval-arithmetic enclosures (mpmath.iv, branch over sub-boxes) of the Jacobian entries over the
 box, with the saturated and unsaturated formulas both enclosed where a sub-box straddles |z| = IMAX.
 Loop transformation as in cnl-work e16/lure_q.py: each entry is a channel psi = (g - lo) y_b in sector [0, hi - lo],
-A = A0 + B diag(lo) C, and with Q = P^-1, T = Lam^-1 the S-procedure condition for V = e^T P e, dV/dt <= -beta V,
-    [[Q A^T + A Q + beta Q, B T + Q C^T K], [., -2 T]] <= 0
-is linear. Containment of {e^T P e <= 1} in the box: c^T Q c <= m^2.
+A = A0 + B diag(lo) C. The S-procedure condition for V = e^T P e, dV/dt <= -beta V, is solved in P-form (linear in P
+and the multipliers Lam; the Q-form of lure_q.py did not converge here because of the 5 ms filter's stiffness):
+    [[A^T P + P A + beta P, P B + C^T K Lam], [., -2 Lam]] < 0,
+containment of {e^T P e <= 1} in the box as [[m^2, c^T], [c, P]] >= 0.
+Necessary condition used as a pre-check: a feasible LMI implies A + B diag(theta) C is Hurwitz for every constant
+theta in the sectors (vertex_test); if a sampled vertex is unstable no certificate exists for that box.
 Proof check after the solve (independent of the solver): with the stored float64 P and multipliers, every condition is
 checked in interval arithmetic: the P-form LMI is negative definite (interval Cholesky), P is positive definite, every
 m^2 P - c c^T is positive definite.
