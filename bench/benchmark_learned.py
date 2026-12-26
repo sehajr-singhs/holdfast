@@ -41,12 +41,14 @@ class Dec(ctypes.Structure):
 
 
 lib = ctypes.CDLL(str(HERE.parent / "guard" / "holdfast_guard.dll"))
-lib.hf_guard_admit.restype = Dec
-lib.hf_guard_admit.argtypes = [ctypes.POINTER(Prop), ctypes.c_float]
+# The published results of this script use the legacy snap-down guard (hf_guard_admit_snap), which is what
+# hf_guard_admit did when they were produced. bench/benchmark_scr_interval.py re-runs the sweep with the new guard.
+lib.hf_guard_admit_snap.restype = Dec
+lib.hf_guard_admit_snap.argtypes = [ctypes.POINTER(Prop), ctypes.c_float]
 
 
 def guard(scr_est, H, D, rel_err=0.0):
-    d = lib.hf_guard_admit(ctypes.byref(Prop(scr_est, rel_err, H, D)), T_REQ)
+    d = lib.hf_guard_admit_snap(ctypes.byref(Prop(scr_est, rel_err, H, D)), T_REQ)
     return bool(d.admitted), float(d.cct_lb)
 
 

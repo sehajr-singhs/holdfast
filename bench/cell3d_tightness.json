@@ -1,0 +1,14 @@
+{
+ "samples": 300,
+ "scan_step_s": 0.005,
+ "scan_top_s": 0.4,
+ "proved_over_true_median": 0.4969047626391763,
+ "proved_over_true_min": 0.2199999988079071,
+ "proved_over_true_max": 0.7709090682593259,
+ "where_true_at_least_50ms": {
+  "count": 241,
+  "median": 0.49066667755444837
+ },
+ "true_cct_zero": 0,
+ "proved_above_true": 0
+}

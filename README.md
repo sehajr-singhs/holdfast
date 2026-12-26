@@ -13,7 +13,8 @@ Status: research prototype, phasor (RMS) model, one inverter on a Thevenin grid.
 | `verify/model.py` | generic grid-forming inverter (virtual synchronous machine, circular current limiter) against a grid of strength SCR |
 | `verify/certify.py` | energy (Lyapunov) certificate with the basin condition; certified critical clearing time (CCT) |
 | `verify/envelope.py` | certifies CCT over a family (SCR x H x D x sag depth), checks soundness and tightness by simulation, exports `guard/holdfast_envelope_autogen.h` |
-| `guard/` | `holdfast_guard.c`: C99, no heap, admits a proposed (H, D) for a measured SCR only if the certified CCT covers the required ride-through time. `test_guard.c`: unit checks and timing |
+| `verify/cells3d.py` | proves boxes with SCR (and P0) as interval dimensions; `verify/cellkern.c` is its C port for speed, checked identical to the Python reference |
+| `guard/` | `holdfast_guard.c`: C99, no heap, admits a proposed (H, D) for a measured SCR interval only if the proved CCT covers the required ride-through time, and returns a certified power ceiling when nothing is admitted. `test_guard.c`: unit checks and timing |
 | `bench/benchmark.py` | fixed tuning vs test-list adaptive tuning vs guarded adaptive tuning, calling the C guard through ctypes |
 | `site/` | whitepaper page |
 
@@ -24,8 +25,9 @@ Status: research prototype, phasor (RMS) model, one inverter on a Thevenin grid.
 - Tightness: certified CCT is a median 0.82 of the simulated CCT (where the simulated CCT is at least 50 ms: median 0.77,
   range 0.33 to 1.12; values above 1 are within the 10 ms step used to find the simulated CCT).
 
-**Guard** (`guard/test_guard.exe`): all unit checks pass; about 90 ns per decision with the cell lookup on a laptop CPU (x86, -O2). That
-is not an embedded timing claim; a C2000 or similar target still has to be measured.
+**Guard** (`guard/test_guard.exe`): all unit checks pass. The first version took about 90 ns per decision with the 2-D cell lookup;
+the current per-call timings are in `RESULT_P1.md` (laptop CPU, x86, -O2). That is not an embedded timing claim; a C2000 or
+similar target still has to be measured.
 
 **Benchmark** (`bench/benchmark.py`, required ride-through 40 ms for all three sags):
 
@@ -43,10 +45,12 @@ certified setting exists there, which is the honest answer (that site needs powe
 
 - Phasor model of one generic inverter; no EMT replay in this repo yet, no unbalanced faults or phase jumps.
 - The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
-  (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values is snapped down to the next
-  grid value and the decision is marked `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s).
+  (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
+  next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
+  the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
-- SCR is assumed known; the guard takes an uncertainty margin, but no estimator is implemented.
+- The guard takes an SCR interval and requires every SCR in it to be covered, but no estimator is implemented: the
+  interval has to come from outside, and the proof only holds if it really contains the true SCR.
 
 ## Proof between grid points (`verify/cells.py`)
 
@@ -54,8 +58,8 @@ The guard table above is certified at grid points. `cells.py` proves a ride-thro
 grid cell at once: validated interval integration of the fault-on trajectory with H and D as intervals, an analytic
 Lipschitz bound on the limiter's power curve, the energy certificate checked on the whole enclosure at every step,
 and branch and bound (cells split up to 3 times). Result over all 60 cells (`verify/cells.json`): the proved value is a
-median 77% of the corner minimum (range 10% to 83%). SCR is still fixed per run, so SCR between grid values is not
-covered yet, and float rounding is not directed (margins are far larger than rounding error).
+median 77% of the corner minimum (range 10% to 83%). SCR is fixed per run here (SCR between grid values is now covered by
+`verify/cells3d.py`, below), and float rounding is not directed (margins are far larger than rounding error).
 
 Compiled into the guard, the cells were checked end to end (`bench/cell_soundness.py`): 400 random (H, D) settings
 strictly between grid points at grid SCRs, each simulated at its proved time minus 1 ms for all three sag depths:
@@ -81,6 +85,8 @@ cd verify && python envelope.py          # about 9 minutes on a laptop
 cd ../guard && gcc -std=c99 -O2 -o test_guard test_guard.c holdfast_guard.c && ./test_guard
 gcc -std=c99 -O2 -shared -o holdfast_guard.dll holdfast_guard.c   # .so on Linux
 cd ../bench && python benchmark.py
+cd ../verify && gcc -O2 -shared -o cellkern.dll cellkern.c && python cells3d.py A && python cells3d.py B && python export_cells3d.py
+cd ../bench && python cell3d_soundness.py && python derate_table.py && python benchmark_scr_interval.py && python repro_check.py
 ```
 
 Apache 2.0. Sehaj Randhir Singh.
@@ -88,3 +94,28 @@ Apache 2.0. Sehaj Randhir Singh.
 ## Phase jumps and frequency events
 
 `verify/phasejump.py` certifies the maximum grid phase jump in both directions with the energy certificate and checks soundness by simulation over the full grid. `verify/phasejump_ieee.py` compares the certified jump with the IEEE 2800-2022 phase jump requirement. `verify/freq_event.py` simulates grid frequency steps and ROCOF ramps; these are simulation only, not a certificate. See `RESULT_H3.md` for the tables and limits.
+
+<!-- P1 -->
+## Continuous SCR, SCR error and a certified power ceiling (`verify/cells3d.py`)
+
+SCR is now a proof dimension. Each cell is a box H x D x [SCR] (and x [P0] in the power table): the same energy
+certificate and basin condition, checked on the whole enclosure with interval bounds over the grid reactance 1/SCR,
+plus branch and bound on H and D. 80 SCR cells cover SCR 1.5 to infinity. Over the whole grid interval SCR 1.5 to 2
+the proved time is 6.4 to 18.2 ms depending on the (H, D) cell; over SCR 10 to infinity 20.4 to 59.0 ms.
+Against the simulated CCT at 300 random off-grid points the proved value is a median 0.50 of it (range 0.22 to 0.77).
+
+- `hf_guard_admit` with an off-grid SCR now returns `proved = 1` from the 3-D cells. With an SCR error it requires
+  every SCR in [scr_est (1 - e), scr_est (1 + e)] to be covered and takes the minimum over the covering cells
+  (`hf_guard_admit_range` takes the interval directly). Grid SCR with zero error uses the old 2-D path unchanged.
+- `hf_guard_derate` returns the largest proved pre-fault power P0 (cells from 0.2 to 1.0 pu) and an (H, D) for the
+  required ride-through time, with `proved = 1`, so the inverter can derate instead of tripping.
+- Soundness through the C guard: 14220 faults at the proved time minus 1 ms (off-grid SCR points, SCR
+  intervals, derated power, the power table directly), 0 slips (`bench/cell3d_soundness.json`).
+- Guard: 426 checks, 0 failed; 181 ns for one SCR value, 282 ns for SCR +-20%, 565 to 1999 ns for a derate call on a loaded laptop (x86, -O2; not an embedded timing claim).
+- `bench/benchmark.py`, `bench/cell_soundness.py` and `bench/benchmark_learned.py` give byte-identical JSON
+  (`bench/repro_check.json`); the learned benchmark now calls the legacy `hf_guard_admit_snap` it was published with.
+- Not proved: that each member has a single equilibrium crossing inside the pre-fault bracket (checked at every
+  simulated point, 0 violations). Rounding is not directed. SCR below 1.5 and P0 below 0.2 pu are not covered.
+
+Tables, derating results and limits: `RESULT_P1.md`.
+<!-- /P1 -->
