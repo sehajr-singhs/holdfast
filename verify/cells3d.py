@@ -157,8 +157,47 @@ def box_cct(hl, hh, dml, dmh, xl, xh, pl, ph, Vf, pot):
     return TMAX
 
 
+_KERN = None
+
+
+def kernel():
+    """The C port of box_cct (cellkern.c), or None if it is not built."""
+    global _KERN
+    if _KERN is None:
+        import ctypes, pathlib, sys as _sys
+        here = pathlib.Path(__file__).parent
+        lib = here / ("cellkern.dll" if _sys.platform == "win32" else "cellkern.so")
+        if not lib.exists():
+            _KERN = False
+        else:
+            k = ctypes.CDLL(str(lib))
+            d, i = ctypes.c_double, ctypes.c_int
+            k.box_cct.restype = d
+            k.box_cct.argtypes = [d] * 9 + [ctypes.POINTER(d), i, d, d, d, d, d, d, d, i, d, d, d, d, d, d, d]
+            _KERN = k
+    return _KERN or None
+
+
+def box_cct_c(hl, hh, dml, dmh, xl, xh, pl, ph, Vf, pot):
+    """Same as box_cct, computed by cellkern.c."""
+    import ctypes
+    if pot is None:
+        return 0.0
+    k = kernel()
+    if "Gc" not in pot:
+        pot["Gc"] = np.ascontiguousarray(pot["G"], dtype=np.float64)
+    Gp = pot["Gc"].ctypes.data_as(ctypes.POINTER(ctypes.c_double))
+    return k.box_cct(hl, hh, dml, dmh, xl, xh, pl, ph, Vf, Gp, pot["iu"], DS_, pot["u_lo"], pot["ds_lo"] - 2 * np.pi,
+                     pot["d0_lo"], pot["d0_hi"], lipschitz_bound(xl, Vf), lip_x(xl), NX_FLT, DT, TMAX,
+                     E, R, XV, IMAX, W0)
+
+
+BOX = box_cct                      # set to box_cct_c by the driver when the kernel is built
+
+
 def bab(hl, hh, dml, dmh, xl, xh, pl, ph, Vf, pot, max_depth, depth=0, c=None):
     """Split H and D in halves up to max_depth; the cell value is max(own bound, min over children)."""
+    box_cct = BOX
     if c is None:
         c = box_cct(hl, hh, dml, dmh, xl, xh, pl, ph, Vf, pot)
     if depth >= max_depth or c >= TMAX - 1e-12:      # at the cap no child can do better
@@ -196,7 +235,9 @@ def x_edges(nsub):
 
 def task(args):
     """One (Xg cell, P0 cell): every (H, D) cell and every sag depth."""
-    xl, xh, pl, ph, max_depth = args
+    global BOX
+    xl, xh, pl, ph, max_depth, impl = args
+    BOX = box_cct_c if impl == "c" else box_cct
     xl_, xh_ = xl * (1 - INFL), xh * (1 + INFL)
     pl_, ph_ = (pl - INFL, ph + INFL) if ph > pl else (pl, ph)
     pot = potential_box(xl_, xh_, pl_, ph_)
@@ -215,14 +256,30 @@ if __name__ == "__main__":
     from multiprocessing import Pool
     HERE = pathlib.Path(__file__).parent
     which = sys.argv[1] if len(sys.argv) > 1 else "A"
+    impl = "c" if kernel() is not None and "--python" not in sys.argv else "python"
+    if which == "check":                   # C kernel vs Python reference on random boxes
+        rng = np.random.default_rng(0); xe = x_edges(16); same = 0; n = 0; worst = 0.0; t0 = time.time()
+        for _ in range(60):
+            i = int(rng.integers(len(xe) - 1)); xl, xh = xe[i], xe[i + 1]
+            pl, ph = (1.0, 1.0) if rng.random() < 0.5 else (lambda p: (p, p + 0.05))(float(rng.choice([0.2, 0.5, 0.75, 0.95])))
+            pot = potential_box(xl, xh, pl, ph)
+            for _k in range(6):
+                j = int(rng.integers(4)); kk = int(rng.integers(3)); vf = float(rng.choice(VF_))
+                h0, h1 = sorted(rng.uniform(H_[j], H_[j + 1], 2)); d0, d1 = sorted(rng.uniform(D_[kk], D_[kk + 1], 2))
+                a = box_cct(h0, h1, d0, d1, xl, xh, pl, ph, vf, pot); b = box_cct_c(h0, h1, d0, d1, xl, xh, pl, ph, vf, pot)
+                n += 1; same += int(a == b); worst = max(worst, abs(a - b))
+        out = dict(boxes=n, identical=same, max_abs_diff=worst, seconds=time.time() - t0)
+        json.dump(out, open(HERE / "cellkern_check.json", "w"), indent=1); print(out); sys.exit(0)
     if which == "A":                       # rated power P0 = 1.0, fine SCR cells
         nsub, depth, p_edges, name = 16, 3, None, "cells3d.json"
     else:                                  # P0 cells for the derating table
-        nsub, depth, name = 8, 2, "cells3d_p0.json"
+        nsub, depth, name = 16, 2, "cells3d_p0.json"
         p_edges = [0.2, 0.3, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]
+    if "--out" in sys.argv:
+        name = sys.argv[sys.argv.index("--out") + 1]
     xe = x_edges(nsub)
     pcells = [(1.0, 1.0)] if p_edges is None else list(zip(p_edges[:-1], p_edges[1:]))
-    jobs = [(xe[i], xe[i + 1], pl, ph, depth) for pl, ph in pcells for i in range(len(xe) - 1)]
+    jobs = [(xe[i], xe[i + 1], pl, ph, depth, impl) for pl, ph in pcells for i in range(len(xe) - 1)]
     t0 = time.time()
     with Pool(8) as pool:
         res = []
@@ -233,7 +290,7 @@ if __name__ == "__main__":
     nx = len(xe) - 1
     cell = np.array([r[0] for r in res]).reshape(len(pcells), nx, len(H_) - 1, len(D_) - 1, len(VF_))
     out = dict(x_edges=xe, scr_edges=[(1.0 / x if x > 0 else None) for x in xe], H=H_, D=D_, VF=VF_,
-               p_edges=p_edges, P0=(1.0 if p_edges is None else None), inflation=INFL, dt=DT, tmax=TMAX,
+               p_edges=p_edges, P0=(1.0 if p_edges is None else None), inflation=INFL, impl=impl, dt=DT, tmax=TMAX,
                max_depth=depth, nsub=nsub, boxes=int(sum(r[1] for r in res)), seconds=time.time() - t0,
                brackets=[r[2] for r in res],
                cell=(cell[0] if p_edges is None else cell).tolist(),

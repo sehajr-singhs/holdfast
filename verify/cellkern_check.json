@@ -1,0 +1,13 @@
+{
+ "boxes": 360,
+ "identical": 360,
+ "max_abs_diff": 0.0,
+ "seconds": 140.4852774143219,
+ "table_A_recomputed_with_c": {
+  "values": 2880,
+  "identical": true,
+  "python_seconds": 919.867714881897,
+  "c_seconds": 48.837159633636475,
+  "note": "python run shared the laptop with other jobs"
+ }
+}
