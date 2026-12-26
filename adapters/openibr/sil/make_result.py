@@ -180,6 +180,9 @@ def main():
       "(mean within 0.05 Hz and angle spread below 0.05 rad), and PWM never disabled after the fault starts.\n")
 
     runs = closed["runs"]
+    nre = len(closed.get("retries", [])) + len(L("sil_closed_long.json").get("retries", []))
+    A(f"Run stalls: {nre} sil_host processes in the sweeps stalled past the 120 s timeout, were killed and rerun with the same "
+      "inputs (listed under `retries` in the JSON files). Each counted run is a completed rerun.\n")
     A("### Totals per policy\n")
     A("| policy | runs | ride through | slip | PWM trip | not settled (no slip) | no certified setting | settings used |")
     A("|---|---|---|---|---|---|---|---|")
@@ -383,6 +386,9 @@ def main():
     A("- The tuner is a simple test-list rule for this model, not the learned policy in `learn/` (that policy outputs the generic "
       "model's settings, D 5 to 40, which OpenIBR does not use).")
     A("- The design grid for the estimator was chosen on SCR 1.5, 3 and 10, seed 1; these are part of the evaluation set.")
+    im = [r["emt"]["imax_pu"] for r in runs]
+    A(f"- Peak instantaneous phase current after fault onset, as sampled by the ADC model, ranged {min(im):.2f} to {max(im):.2f} pu "
+      "of rated peak across the main sweep, above OpenIBR's 1.6 pu current limit setting (field `imax_pu`). I did not analyse it.")
     A("- One seed in the fault sweep. Timing is x86 under Windows; a C2000 or similar target still has to be measured.\n")
     A("## Reproduce\n")
     A("```\nsh adapters/openibr/sil/build.sh          # needs ~/OpenIBR on branch harness/scripted-fault-sweeps and gcc (msys64 ucrt64)\n"

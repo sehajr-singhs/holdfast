@@ -130,6 +130,8 @@ Policies (the setting is chosen once at 5.5 s and held):
 
 Ride-through = no pole slip (rotor angle swing vs the 60 Hz grid below 180 deg), settled frequency in the last 0.5 s (mean within 0.05 Hz and angle spread below 0.05 rad), and PWM never disabled after the fault starts.
 
+Run stalls: 2 sil_host processes in the sweeps stalled past the 120 s timeout, were killed and rerun with the same inputs (listed under `retries` in the JSON files). Each counted run is a completed rerun.
+
 ### Totals per policy
 
 | policy | runs | ride through | slip | PWM trip | not settled (no slip) | no certified setting | settings used |
@@ -256,6 +258,7 @@ The guard uses no RAM of its own (no globals, no heap); its stack use is a few l
 - The estimator needs a 0.1 pu reactive dither. That is a real cost and is larger than a "small" natural variation.
 - The tuner is a simple test-list rule for this model, not the learned policy in `learn/` (that policy outputs the generic model's settings, D 5 to 40, which OpenIBR does not use).
 - The design grid for the estimator was chosen on SCR 1.5, 3 and 10, seed 1; these are part of the evaluation set.
+- Peak instantaneous phase current after fault onset, as sampled by the ADC model, ranged 1.61 to 3.85 pu of rated peak across the main sweep, above OpenIBR's 1.6 pu current limit setting (field `imax_pu`). I did not analyse it.
 - One seed in the fault sweep. Timing is x86 under Windows; a C2000 or similar target still has to be measured.
 
 ## Reproduce
