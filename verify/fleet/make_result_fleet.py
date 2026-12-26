@@ -105,8 +105,18 @@ for name in ("screen.json", "screen_weak.json"):
         w(f"Sampled combos with a simulated fleet CCT ({len(smp)}): fleet CCT over the worst sag / guards' joint promise: median {np.median(rp):.2f}, min {rp.min():.2f}, max {rp.max():.2f}. Fleet CCT / smallest solo CCT of its members, per fault ({len(rs)} pairs): median {np.median(rs):.2f}, min {rs.min():.2f}, max {rs.max():.2f}.")
         w("")
     fails = [c for c in S["combos"] if not c["fleet_ok"]]
+    fails.sort(key=lambda c: c["fleet_sim_cct"] is None)
     if fails:
-        w("Failing combos (first 10), with simulation evidence:")
+        w("Fleet failure rate by the sum of the four inertias (all combos):")
+        w("")
+        w("| sum of H_i [s] | combos | fail at t_req |")
+        w("|---|---|---|")
+        hs_ = sorted({sum(c["H"]) for c in S["combos"]})
+        for hsum in hs_:
+            cc = [c for c in S["combos"] if sum(c["H"]) == hsum]
+            w(f"| {hsum:g} | {len(cc)} | {sum(not c['fleet_ok'] for c in cc)} |")
+        w("")
+        w("Failing combos (first 10, sampled ones with a simulated fleet CCT first), with simulation evidence:")
         w("")
         w("| H | D | cell CCTs [ms] | faults failed at t_req | interaction (all members ride alone) | fleet sim CCT [ms] if sampled |")
         w("|---|---|---|---|---|---|")
