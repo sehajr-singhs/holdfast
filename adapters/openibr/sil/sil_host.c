@@ -218,7 +218,7 @@ int main(void)
     { int c; for (c = 0; c < 100000; c++) { unsigned long long a = qpc(), b = qpc(); th_add(&T_qpc, b - a); } }
     { int c; for (c = 0; c < 100000; c++) { unsigned long long a = tsc(), b = tsc(); th_add(&T_tsc, b - a); } }
     tsc_start = tsc();
-    if (tr) fprintf(tr, "t,vmag,scr_hat,scr_lo,scr_hi,dz,dz_stat,ebar,zmag,fRotor,angle,H,D,pwm,k_tuner,k_guard,nocert,vd,vq,id,iq\n");
+    if (tr) fprintf(tr, "t,vmag,scr_hat,scr_lo,scr_hi,dz,dz_stat,ebar,zmag,fRotor,angle,H,D,pwm,k_tuner,k_guard,nocert,vd,vq,id,iq,raw_id,raw_iq\n");
 
     wall0 = qpc();
     for (n = 0; n < nplant; n++) {
@@ -335,10 +335,10 @@ int main(void)
                 if (t >= T - 0.5) { end_n++; end_fsum += f; if (ang < end_min) end_min = ang; if (ang > end_max) end_max = ang; }
             }
             if (tr && (n % 80) == 0)
-                fprintf(tr, "%.4f,%.5f,%.5f,%.5f,%.5f,%.6f,%.6f,%.6f,%.6f,%.5f,%.5f,%.2f,%.2f,%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f\n", t, est.vmag, est.scr_hat,
+                fprintf(tr, "%.4f,%.5f,%.5f,%.5f,%.5f,%.6f,%.6f,%.6f,%.6f,%.5f,%.5f,%.2f,%.2f,%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f\n", t, est.vmag, est.scr_hat,
                         est.scr_lo, est.scr_hi > 1e6 ? -1.0 : est.scr_hi, est.dz, est.dz_stat, est.ebar, est.z_mag, machineModel_OUT.fRotor,
                         ang, machineModel_MECHANICAL_CFG.InertialConstant, machineModel_MECHANICAL_CFG.kDamper, pwm ? 1 : 0,
-                        last_k_tuner, last_k_guard, last_nocert, est.vd, est.vq, est.id, est.iq);
+                        last_k_tuner, last_k_guard, last_nocert, est.vd, est.vq, est.id, est.iq, est.raw_id, est.raw_iq);
         }
     }
     wall1 = qpc();
@@ -372,6 +372,7 @@ int main(void)
         printf("\"emt\": {\"slipped\": %d, \"settled\": %d, \"tripped\": %d, \"t_trip\": %g, \"pwm_end\": %d, \"max_swing_deg\": %.3f, \"f_min\": %.4f, \"f_max\": %.4f, \"f_end\": %.5f, \"vmin_fault_pu\": %.4f, \"imax_pu\": %.4f, \"ride_through\": %d}, ",
                slipped, settled, tripped, t_trip, pwm ? 1 : 0, swing * 180.0 / M_PI, fmin, fmax, fend, vmin_fault, imax_pu,
                (!slipped && settled && !tripped) ? 1 : 0);
+        printf("\"est_state_bytes\": %u, ", (unsigned)sizeof(sil_est));
         printf("\"timing\": {\"per_call_timers\": %d, \"rt_priority\": %d, \"qpc_hz\": %lld, \"tick_ns\": %.3f, \"budget_us\": %.1f, \"guard_calls\": %ld, ", time_calls, (int)env_d("SIL_RT", 0), (long long)qf.QuadPart, tick_ns, DT_SUP * 1e6, n_guard_calls);
         th_print(stdout, "guard_call", &T_call, tick_ns); printf(", ");
         th_print(stdout, "supervisory_step", &T_sup, tick_ns); printf(", ");

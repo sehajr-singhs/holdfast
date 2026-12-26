@@ -39,6 +39,7 @@ typedef struct {
     /* dq phasors after a one-cycle moving average (removes 60 Hz and its harmonics in dq) and a first-order
      * low-pass (tau_f): together these are the estimator's measurement lag */
     double tau_f, vd, vq, id, iq, vmag;
+    double raw_id, raw_iq;  /* unfiltered dq current in the estimator frame (diagnostics only) */
     double maf[SIL_EST_MAF][4], msum[4]; int mpos, mfill;
     /* RLS */
     double lambda, t_c; int t_c_set;

@@ -67,6 +67,7 @@ double sil_est_frontend(sil_est *e, const double v[3], const double i[3], double
     c = cos(e->theta_f); s = sin(e->theta_f);
     vd = va * c + vb * s; vq = -va * s + vb * c;
     id = ia * c + ib * s; iq = -ia * s + ib * c;
+    e->raw_id = id; e->raw_iq = iq;
     {   /* one-cycle moving average */
         double x[4]; int k;
         x[0] = vd; x[1] = vq; x[2] = id; x[3] = iq;
