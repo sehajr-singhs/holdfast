@@ -88,3 +88,18 @@ Apache 2.0. Sehaj Randhir Singh.
 ## Phase jumps and frequency events
 
 `verify/phasejump.py` certifies the maximum grid phase jump in both directions with the energy certificate and checks soundness by simulation over the full grid. `verify/phasejump_ieee.py` compares the certified jump with the IEEE 2800-2022 phase jump requirement. `verify/freq_event.py` simulates grid frequency steps and ROCOF ramps; these are simulation only, not a certificate. See `RESULT_H3.md` for the tables and limits.
+
+## Fleet: four inverters on one feeder (`verify/fleet/`)
+
+Four copies of the Holdfast VSM, each with its own (H, D) from the cell table, on a lossy radial feeder with a weak tie, Kron-reduced. Two grid-tie strengths (`base`, `weak`). See `RESULT_FLEET.md` for every table and the limits.
+
+- Monolithic Lur'e certificate over all 16 states with the current limiter as sector channels, solved as an LMI and re-proved in interval arithmetic. It is proved only on boxes where no limiter is active (7 of 16 boxes at rated power); every box that reaches the limit fails a necessary vertex test. Certified clearing times are 0.02 to 0.21 ms against simulated 60 to 400 ms. This is a negative result: the certificate shows the fleet is locally stable, nothing more.
+- Interaction screen: every inverter picks a cell its own guard admits at its planning SCR (t_req = 20 ms). Base grid tie: 0 of 8,100 combos fail as a fleet. Weak shared grid tie: 992 of 2,916 combos fail a 20 ms grid sag as a fleet while every member rides the same sag through alone. Local certificates are not a fleet guarantee when the inverters share a weak tie.
+- A per-inverter passivity condition that would imply the fleet certificate holds for 0 of 8,100 combos: the network's allowance is short by a factor above 4e4.
+- Using a fleet-aware SCR in the guard instead admits nothing in either network, so it is safe but rejects every combo that works.
+
+```
+cd verify/fleet && python check_single.py && python certify_fleet.py && python screen.py
+FLEET_NET=weak python screen.py && python local_condition.py && python remedy_scr.py && python make_result_fleet.py
+```
+The screens took 53 min (weak) and 90 min (base) on 2 Modal CPU cores; the certificate and local-condition runs about 6 min each.
