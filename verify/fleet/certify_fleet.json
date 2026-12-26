@@ -1,0 +1,1011 @@
+{
+ "base": {
+  "H": [
+   3.0,
+   3.0,
+   3.0,
+   3.0
+  ],
+  "D": [
+   15.0,
+   15.0,
+   15.0,
+   15.0
+  ],
+  "P0": 1.0,
+  "beta": 0.05,
+  "tau": 0.005
+ },
+ "equilibrium": {
+  "residual": 4.440892098500626e-16,
+  "delta": [
+   0.6909091355363589,
+   0.8453884068758992,
+   0.6909091355363589,
+   0.8453884068758992
+  ],
+  "v_mag": [
+   0.9649028019390645,
+   0.985849239358572,
+   0.9649028019390647,
+   0.985849239358572
+  ],
+  "current": [
+   1.047596917562701,
+   1.0144916378513538,
+   1.0475969175627007,
+   1.0144916378513533
+  ],
+  "saturated": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "max_real_eig": -1.4185975230203196,
+  "local_SCR": [
+   5.5268244502470045,
+   3.7759368655759995,
+   5.526824450246999,
+   3.7759368655759986
+  ]
+ },
+ "box_sweep": [
+  {
+   "P0": 1.0,
+   "dd": 0.005,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4171023698967402,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999,
+   "ok": true,
+   "seconds": 20.5
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.005,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4170594280274629,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000002,
+   "ok": true,
+   "seconds": 11.0
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.005,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4170117370476318,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999,
+   "ok": true,
+   "seconds": 8.9
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.005,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    16,
+    0,
+    16,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 17.84330282794871,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.6
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.01,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4156979477755156,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9998999999999996,
+   "ok": true,
+   "seconds": 9.1
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.01,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4156730542061005,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000005,
+   "ok": true,
+   "seconds": 8.6
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.01,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4156625715394622,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9986492292599897,
+   "ok": true,
+   "seconds": 8.3
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.01,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    59,
+    15,
+    59,
+    15
+   ],
+   "channels": 36,
+   "vertex_max_real": 25.33806865341663,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.6
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.02,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4129453524789772,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9998999999999996,
+   "ok": true,
+   "seconds": 9.9
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.02,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    9,
+    0,
+    9,
+    0
+   ],
+   "channels": 28,
+   "vertex_max_real": 17.655071597799733,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.7
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.02,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    71,
+    10,
+    71,
+    10
+   ],
+   "channels": 36,
+   "vertex_max_real": 24.885987235412173,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.7
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.02,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    225,
+    110,
+    225,
+    110
+   ],
+   "channels": 36,
+   "vertex_max_real": 27.97833681044286,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.9
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.04,
+   "dv": 0.002,
+   "saturated_subboxes": [
+    543,
+    412,
+    543,
+    412
+   ],
+   "channels": 36,
+   "vertex_max_real": 25.81498240945582,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.04,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    550,
+    421,
+    550,
+    421
+   ],
+   "channels": 36,
+   "vertex_max_real": 26.525198643903376,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.04,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    570,
+    440,
+    570,
+    440
+   ],
+   "channels": 36,
+   "vertex_max_real": 27.99622717364168,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  },
+  {
+   "P0": 1.0,
+   "dd": 0.04,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    610,
+    485,
+    610,
+    485
+   ],
+   "channels": 36,
+   "vertex_max_real": 31.377205764987398,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.2
+  }
+ ],
+ "faults": [
+  {
+   "fault": "bus inv1 xf=0.05",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 6.000000000000001e-05,
+   "simulated_cct_s": 0.068,
+   "simulated_first_fail_s": 0.069
+  },
+  {
+   "fault": "bus inv2 xf=0.05",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 6.000000000000001e-05,
+   "simulated_cct_s": 0.076,
+   "simulated_first_fail_s": 0.077
+  },
+  {
+   "fault": "bus inv3 xf=0.05",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 6.000000000000001e-05,
+   "simulated_cct_s": 0.068,
+   "simulated_first_fail_s": 0.069
+  },
+  {
+   "fault": "bus inv4 xf=0.05",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 6.000000000000001e-05,
+   "simulated_cct_s": 0.076,
+   "simulated_first_fail_s": 0.077
+  },
+  {
+   "fault": "grid Vf=0.05",
+   "certified_cct_s": 2e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 4e-05,
+   "simulated_cct_s": 0.06,
+   "simulated_first_fail_s": 0.061
+  },
+  {
+   "fault": "grid Vf=0.3",
+   "certified_cct_s": 2e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 5e-05,
+   "simulated_cct_s": 0.081,
+   "simulated_first_fail_s": 0.082
+  },
+  {
+   "fault": "grid Vf=0.5",
+   "certified_cct_s": 3.0000000000000004e-05,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 8e-05,
+   "simulated_cct_s": 0.12300000000000001,
+   "simulated_first_fail_s": 0.12400000000000001
+  },
+  {
+   "fault": "grid Vf=0.9",
+   "certified_cct_s": 0.00021,
+   "certified_with_box": [
+    0.005,
+    0.008
+   ],
+   "largest_box_exit_s": 0.0004900000000000001,
+   "simulated_cct_s": 0.4,
+   "simulated_first_fail_s": null
+  }
+ ],
+ "headroom_sweep": [
+  {
+   "P0": 0.5,
+   "dd": 0.01,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4163771373410738,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000005,
+   "ok": true,
+   "seconds": 8.0
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.01,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4162721709192732,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9994592943320006,
+   "ok": true,
+   "seconds": 8.3
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.01,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4159052976301756,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9989659885073874,
+   "ok": true,
+   "seconds": 8.0
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.01,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4151716558512786,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 9.1
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.02,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4145300703902142,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000002,
+   "ok": true,
+   "seconds": 8.9
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.02,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4145632738277485,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000005,
+   "ok": true,
+   "seconds": 7.7
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.02,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4141976661786897,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9998999999999999,
+   "ok": true,
+   "seconds": 7.3
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.02,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.413466564799802,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.7
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.04,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.410942806965937,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000008,
+   "ok": true,
+   "seconds": 8.6
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.04,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4110945376643724,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.9
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.04,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4107759686085033,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.4
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.04,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4100499261609762,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.2
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.08,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4039779177898968,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.4
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.08,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4038438100725394,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.4
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.08,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4035758534759661,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.3
+  },
+  {
+   "P0": 0.5,
+   "dd": 0.08,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    26,
+    27,
+    26,
+    27
+   ],
+   "channels": 36,
+   "vertex_max_real": 42.761962547366934,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.8
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.01,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.415754516981785,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999000000000005,
+   "ok": true,
+   "seconds": 7.5
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.01,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4157585359402842,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9989458139183863,
+   "ok": true,
+   "seconds": 8.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.01,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4155259194731782,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9991366565044265,
+   "ok": true,
+   "seconds": 8.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.01,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4147636951813418,
+   "solver": "infeasible_inaccurate",
+   "ok": false,
+   "seconds": 7.2
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.02,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4132190222120729,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9998999999999987,
+   "ok": true,
+   "seconds": 8.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.02,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4132935604917258,
+   "solver": "optimal",
+   "lmi_neg_def": true,
+   "P_pos_def": true,
+   "boxes_ok": true,
+   "lam_pos": true,
+   "worst_box_use": 0.9999,
+   "ok": true,
+   "seconds": 6.7
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.02,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.413289600805313,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.3
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.02,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "channels": 36,
+   "vertex_max_real": 26.64119319019879,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.6
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.04,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.4083537248444364,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 6.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.04,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "channels": 20,
+   "vertex_max_real": -1.408575457615848,
+   "solver": "solver_error",
+   "ok": false,
+   "seconds": 5.8
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.04,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    4,
+    3,
+    4,
+    3
+   ],
+   "channels": 36,
+   "vertex_max_real": 25.995314584560713,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.7
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.04,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    96,
+    81,
+    96,
+    81
+   ],
+   "channels": 36,
+   "vertex_max_real": 37.8793088950086,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 3.8
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.08,
+   "dv": 0.004,
+   "saturated_subboxes": [
+    379,
+    362,
+    379,
+    362
+   ],
+   "channels": 36,
+   "vertex_max_real": 29.056838218993146,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.0
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.08,
+   "dv": 0.008,
+   "saturated_subboxes": [
+    389,
+    371,
+    389,
+    371
+   ],
+   "channels": 36,
+   "vertex_max_real": 30.723819745108187,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.08,
+   "dv": 0.016,
+   "saturated_subboxes": [
+    410,
+    392,
+    410,
+    392
+   ],
+   "channels": 36,
+   "vertex_max_real": 35.068549750656786,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  },
+  {
+   "P0": 0.8,
+   "dd": 0.08,
+   "dv": 0.032,
+   "saturated_subboxes": [
+    455,
+    437,
+    455,
+    437
+   ],
+   "channels": 36,
+   "vertex_max_real": 54.03252016822115,
+   "solver": "skipped (vertex test failed: no certificate can exist with these sectors)",
+   "ok": false,
+   "seconds": 4.1
+  }
+ ],
+ "seconds": 347.9010305404663
+}

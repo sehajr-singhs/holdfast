@@ -1,0 +1,64 @@
+{
+ "base": {
+  "scr_planning": [
+   5.5268244502470045,
+   3.7759368655759995,
+   5.526824450246999,
+   3.7759368655759986
+  ],
+  "scr_eff": [
+   1.9611613513818398,
+   1.5085856549091072,
+   1.9611613513818384,
+   1.5085856549091072
+  ],
+  "scr_eff_snapped": [
+   1.5,
+   1.5,
+   1.5,
+   1.5
+  ],
+  "admitted_per_inverter": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "admitted_combos": 0,
+  "admitted_combos_in_screen": 0,
+  "admitted_combos_fleet_fail": 0,
+  "screen_combos": 8100,
+  "screen_combos_fleet_ok": 8100
+ },
+ "weak": {
+  "scr_planning": [
+   3.9631923154046667,
+   2.974243564636927,
+   3.9631923154046667,
+   2.974243564636928
+  ],
+  "scr_eff": [
+   1.2571547124242575,
+   1.0543878233235708,
+   1.2571547124242577,
+   1.054387823323571
+  ],
+  "scr_eff_snapped": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "admitted_per_inverter": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "admitted_combos": 0,
+  "admitted_combos_in_screen": 0,
+  "admitted_combos_fleet_fail": 0,
+  "screen_combos": 2916,
+  "screen_combos_fleet_ok": 1924
+ }
+}
