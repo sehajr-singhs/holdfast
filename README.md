@@ -43,14 +43,18 @@ certified setting exists there, which is the honest answer (that site needs powe
 
 ## Limits
 
-- Phasor model of one generic inverter; no EMT replay in this repo yet, no unbalanced faults or phase jumps.
+- The proofs use a phasor model of one generic inverter against a Thevenin grid. EMT is used for validation only (the
+  virtual HIL section below runs the guard inside OpenIBR's EMT loop); there are no unbalanced-fault proofs, and phase
+  jumps are certified separately (`verify/phasejump.py`).
 - The C guard uses the proved cell values (`guard/holdfast_cells_autogen.h`, from `verify/export_cells.py`), so any
   (H, D) inside the table is covered by a proof at a grid SCR. SCR between grid values used to be snapped down to the
   next grid value with `proved = 0`, because CCT is not monotone in SCR (worst step down 0.004 s). It is now proved by
   the 3-D cells (see the P1 section below); the old behaviour is kept as `hf_guard_admit_snap`.
 - The benchmark's adaptive policy is a rule; the learned policy is in `learn/` (see below).
-- The guard takes an SCR interval and requires every SCR in it to be covered, but no estimator is implemented: the
-  interval has to come from outside, and the proof only holds if it really contains the true SCR.
+- The guard takes an SCR interval and requires every SCR in it to be covered. The proof only holds if the interval
+  really contains the true SCR. The SIL estimator (`adapters/openibr/sil/sil_est.c`) gives such an interval, but its
+  bound is empirical (1.5 times the largest fit residual), its point estimate is biased low by 12 to 20% for SCR 1.5 to
+  5, and its state is too large for many DSPs as written.
 
 ## Proof between grid points (`verify/cells.py`)
 

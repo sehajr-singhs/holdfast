@@ -11,7 +11,7 @@ byte) against tables built from adapters/openibr/envelope_openibr.json:
 It also writes sil_tuner_table.h: the per-sag CCT, used by the test-list tuner (it only looks at the shallow sag).
 Output goes to adapters/openibr/sil/build/guard_openibr/ (gitignored). Writes build/tables.json with hashes.
 """
-import hashlib
+import re, hashlib
 import json
 import pathlib
 import shutil
@@ -91,6 +91,24 @@ static const float SIL_CCT_VF[{len(vf)}][{nS}][{nH}][{nD}] = {{
     (OUT / "holdfast_envelope_autogen.h").write_text(env_h)
     (OUT / "holdfast_cells_autogen.h").write_text(cell_h)
     (OUT / "sil_tuner_table.h").write_text(tun_h)
+    # The guard also includes the 3-D (continuous-SCR) cell table. Those cells are proved for the generic model only, not
+    # for OpenIBR's inverter, so the SIL gets the same layout with every proved time set to 0 (nothing proved). The SIL
+    # calls hf_guard_admit_snap (the grid-point guard its results were produced with), which never reads this table.
+    t3 = (REPO / "guard" / "holdfast_cells3d_autogen.h").read_text()
+    grab = lambda nm: t3[t3.index(nm):t3.index("};", t3.index(nm)) + 2]
+    nxa = int(re.search(r"#define HF3_N_X (\d+)", t3).group(1)); nxp = int(re.search(r"#define HF3_N_XP (\d+)", t3).group(1))
+    npp = int(re.search(r"#define HF3_N_P (\d+)", t3).group(1)); nch, ncd = nH - 1, nD - 1
+    z = lambda a: "{" + ", ".join(["0.0f"] * a) + "}"
+    blk = lambda: "{" + ", ".join([z(ncd)] * nch) + "}"
+    h3 = ("/* SIL copy: same layout as guard/holdfast_cells3d_autogen.h, every proved time 0 (no 3-D cell is proved for\n"
+          " * OpenIBR's inverter). The SIL calls hf_guard_admit_snap, which never reads these tables. */\n"
+          "#ifndef HOLDFAST_CELLS3D_AUTOGEN_H\n#define HOLDFAST_CELLS3D_AUTOGEN_H\n"
+          f"#define HF3_N_X {nxa}\n" + grab("static const float HF3_X_EDGE") + "\n"
+          f"static const float HF3_CCT[{nxa}][{nch}][{ncd}] = {{" + ", ".join([blk()] * nxa) + "};\n"
+          f"#define HF3_N_XP {nxp}\n#define HF3_N_P {npp}\n" + grab("static const float HF3_XP_EDGE") + "\n"
+          + grab("static const float HF3_P_EDGE") + "\n"
+          f"static const float HF3_CCT_P[{npp}][{nxp}][{nch}][{ncd}] = {{" + ", ".join(["{" + ", ".join([blk()] * nxp) + "}"] * npp) + "};\n#endif\n")
+    (OUT / "holdfast_cells3d_autogen.h").write_text(h3)
     hashes = {}
     for f in ("holdfast_guard.c", "holdfast_guard.h"):
         shutil.copyfile(REPO / "guard" / f, OUT / f)

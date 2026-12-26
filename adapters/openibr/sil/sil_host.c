@@ -93,10 +93,10 @@ static hf_decision guard_call(float scr, float H, float D, float treq)
 {
     hf_proposal p; hf_decision d; unsigned long long t0, t1, c0, c1;
     p.scr_est = scr; p.scr_rel_err = 0.0f; p.H = H; p.D = D;
-    if (!time_calls) { n_guard_calls++; return hf_guard_admit(&p, treq); }
+    if (!time_calls) { n_guard_calls++; return hf_guard_admit_snap(&p, treq); }
     t0 = qpc();
     c0 = tsc();
-    d = hf_guard_admit(&p, treq);
+    d = hf_guard_admit_snap(&p, treq);
     c1 = tsc();
     t1 = qpc();
     th_add(&T_call, t1 - t0);
