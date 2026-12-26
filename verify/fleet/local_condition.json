@@ -1,0 +1,2251 @@
+{
+ "sigmas": [
+  0.01,
+  0.1,
+  1.0,
+  10.0,
+  100.0,
+  1000.0,
+  10000.0,
+  100000.0,
+  1000000.0,
+  10000000.0,
+  100000000.0
+ ],
+ "box": {
+  "dd": 0.01,
+  "dv": 0.008
+ },
+ "rho_net": {
+  "0.01": 0.010018464276975989,
+  "0.1": 0.009756905628691609,
+  "1.0": -0.2399396474560357,
+  "10.0": -3.4542102674613346,
+  "100.0": -35.596916467514305,
+  "1000.0": -357.023978468044,
+  "10000.0": -3571.2945984733424,
+  "100000.0": -35714.00079852634,
+  "1000000.0": -357141.0627990563,
+  "10000000.0": -3571411.682804355,
+  "100000000.0": -35714117.882857345
+ },
+ "n_combos": 8100,
+ "n_local_condition_holds": 0,
+ "monolithic_vs_local_sample": [
+  {
+   "combo": 744,
+   "H": [
+    0.75,
+    6.0,
+    1.5,
+    6.0
+   ],
+   "D": [
+    30.0,
+    30.0,
+    15.0,
+    7.5
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 819,
+   "H": [
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "D": [
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 884,
+   "H": [
+    1.5,
+    1.5,
+    6.0,
+    1.5
+   ],
+   "D": [
+    7.5,
+    7.5,
+    15.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 1729,
+   "H": [
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "D": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 2116,
+   "H": [
+    1.5,
+    3.0,
+    3.0,
+    1.5
+   ],
+   "D": [
+    15.0,
+    30.0,
+    15.0,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 2415,
+   "H": [
+    1.5,
+    6.0,
+    6.0,
+    3.0
+   ],
+   "D": [
+    15.0,
+    30.0,
+    15.0,
+    7.5
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 2639,
+   "H": [
+    1.5,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "D": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 2711,
+   "H": [
+    1.5,
+    3.0,
+    1.5,
+    1.5
+   ],
+   "D": [
+    30.0,
+    7.5,
+    7.5,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 3348,
+   "H": [
+    3.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "D": [
+    7.5,
+    15.0,
+    15.0,
+    7.5
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 3549,
+   "H": [
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "D": [
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ],
+   "monolithic_proved": false,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 3653,
+   "H": [
+    3.0,
+    3.0,
+    3.0,
+    6.0
+   ],
+   "D": [
+    7.5,
+    15.0,
+    15.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 4459,
+   "H": [
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "D": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 4859,
+   "H": [
+    3.0,
+    6.0,
+    6.0,
+    6.0
+   ],
+   "D": [
+    15.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 5369,
+   "H": [
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ],
+   "D": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 5901,
+   "H": [
+    6.0,
+    1.5,
+    3.0,
+    6.0
+   ],
+   "D": [
+    7.5,
+    30.0,
+    15.0,
+    7.5
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 6279,
+   "H": [
+    6.0,
+    6.0,
+    6.0,
+    6.0
+   ],
+   "D": [
+    7.5,
+    7.5,
+    7.5,
+    7.5
+   ],
+   "monolithic_proved": false,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 6586,
+   "H": [
+    6.0,
+    1.5,
+    1.5,
+    6.0
+   ],
+   "D": [
+    15.0,
+    15.0,
+    7.5,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 6590,
+   "H": [
+    6.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "D": [
+    15.0,
+    15.0,
+    15.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 6775,
+   "H": [
+    6.0,
+    3.0,
+    1.5,
+    6.0
+   ],
+   "D": [
+    15.0,
+    7.5,
+    15.0,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 7189,
+   "H": [
+    6.0,
+    6.0,
+    6.0,
+    6.0
+   ],
+   "D": [
+    15.0,
+    15.0,
+    15.0,
+    15.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  },
+  {
+   "combo": 8099,
+   "H": [
+    6.0,
+    6.0,
+    6.0,
+    6.0
+   ],
+   "D": [
+    30.0,
+    30.0,
+    30.0,
+    30.0
+   ],
+   "monolithic_proved": true,
+   "local_condition_holds": false,
+   "fleet_sim_ok_t_req": null
+  }
+ ],
+ "base_combo": {
+  "sigma": null,
+  "rho": null
+ },
+ "local": {
+  "0|0.75|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 999480.2474975586,
+    "rho": 1009475.0499735342,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -9.96469783782959,
+    "rho": -9.865049859451295,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -37721.853256225586,
+    "rho": -37344.63472266333,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -378678.5125732422,
+    "rho": -374891.72744650976,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "0|1.5|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 91.552734375,
+    "rho": 92.46826271875,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -817.5728797912598,
+    "rho": -809.3971499933472,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8110.3515625,
+    "rho": -8029.248045875,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "0|1.5|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -412.7805471420288,
+    "rho": -408.6527406706085,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4527.409553527832,
+    "rho": -4482.135456992553,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -45670.67623138428,
+    "rho": -45213.969468070434,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "0|1.5|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -1941.430687904358,
+    "rho": -1922.0163800253142,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -19573.522806167603,
+    "rho": -19377.787577105926,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -196928.91836166382,
+    "rho": -194959.62917704717,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "0|3.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 369.0924495458603,
+    "rho": 372.7833750413189,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -325.0068664550781,
+    "rho": -321.75679679052735,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -2688.1115436553955,
+    "rho": -2661.2304272188417,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "0|3.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 4.77861613035202,
+    "rho": 4.826403291655541,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -1969.9983596801758,
+    "rho": -1950.298375083374,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -19602.404832839966,
+    "rho": -19406.380783511566,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "0|3.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 455703.4969329834,
+    "rho": 460260.53190331324,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -964.8574829101562,
+    "rho": -955.2089070810547,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -9583.223342895508,
+    "rho": -9487.391108466552,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -96095.13282775879,
+    "rho": -95134.18149848121,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "0|6.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 562252.0446777344,
+    "rho": 567874.5651255117,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 328.0341625213623,
+    "rho": 331.3145051465759,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -107.03125,
+    "rho": -105.9609365,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -776.318359375,
+    "rho": -768.55517478125,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "0|6.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 135.8846202492714,
+    "rho": 137.2434674517641,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -778.0933380126953,
+    "rho": -770.3124036325684,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8593.75,
+    "rho": -8507.812499,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "0|6.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -433.75349044799805,
+    "rho": -429.41595454351807,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4441.003799438477,
+    "rho": -4396.5937604440915,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -44218.59264373779,
+    "rho": -43776.406716300415,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|1.5|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 128.4657046198845,
+    "rho": 129.75036266608333,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -841.866397857666,
+    "rho": -833.4477328790894,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8303.7109375,
+    "rho": -8220.673827125,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|1.5|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -419.67339515686035,
+    "rho": -415.47666020529175,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4644.791603088379,
+    "rho": -4598.343686057495,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -46758.96644592285,
+    "rho": -46291.37678046362,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|1.5|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -9.578116416931152,
+    "rho": -9.482334252761841,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -19928.786754608154,
+    "rho": -19729.498886062072,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -200911.5695953369,
+    "rho": -198902.45389838354,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "1|3.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 995810.5087280273,
+    "rho": 1005768.6138163076,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 82.79085159301758,
+    "rho": 83.61876110894775,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -279.2897939682007,
+    "rho": -276.4968950285187,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -2761.185646057129,
+    "rho": -2733.5737885965577,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|3.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 1.0849907994270325,
+    "rho": 1.0958417074213027,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -2001.9499063491821,
+    "rho": -1981.9304062856902,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -20198.144912719727,
+    "rho": -19996.16346259253,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|3.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -98.41788291931152,
+    "rho": -97.43370309011841,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -9816.150665283203,
+    "rho": -9717.98915763037,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -98330.078125,
+    "rho": -97346.77734275,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|6.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 330.61206340789795,
+    "rho": 333.9181850419769,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -82.10601806640625,
+    "rho": -81.28495688574219,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -696.5619087219238,
+    "rho": -689.5962886347046,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|6.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 128.5690814256668,
+    "rho": 129.85477323992347,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -831.3907623291016,
+    "rho": -823.0768537058105,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -7749.055862426758,
+    "rho": -7671.56530280249,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "1|6.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 852422.2373962402,
+    "rho": 860946.4597712026,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -465.625,
+    "rho": -460.968749,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4569.4580078125,
+    "rho": -4523.763426734375,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -46650.56228637695,
+    "rho": -46184.05666251318,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|0.75|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 999480.2474975586,
+    "rho": 1009475.0499735342,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -9.96469783782959,
+    "rho": -9.865049859451295,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -37721.853256225586,
+    "rho": -37344.63472266333,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -378678.5125732422,
+    "rho": -374891.72744650976,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "2|1.5|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 91.552734375,
+    "rho": 92.46826271875,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -817.5728797912598,
+    "rho": -809.3971499933472,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8110.3515625,
+    "rho": -8029.248045875,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "2|1.5|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -412.7805471420288,
+    "rho": -408.6527406706085,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4527.409553527832,
+    "rho": -4482.135456992553,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -45670.67623138428,
+    "rho": -45213.969468070434,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "2|1.5|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -1941.430687904358,
+    "rho": -1922.0163800253142,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -19573.522806167603,
+    "rho": -19377.787577105926,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -196928.91836166382,
+    "rho": -194959.62917704717,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "2|3.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 369.0924495458603,
+    "rho": 372.7833750413189,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -325.0068664550781,
+    "rho": -321.75679679052735,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -2688.1115436553955,
+    "rho": -2661.2304272188417,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|3.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 4.77861613035202,
+    "rho": 4.826403291655541,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -1969.9983596801758,
+    "rho": -1950.298375083374,
+    "at_floor": false,
+    "proved": false
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -19602.404832839966,
+    "rho": -19406.380783511566,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|3.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 455703.4969329834,
+    "rho": 460260.53190331324,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -964.8574829101562,
+    "rho": -955.2089070810547,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -9583.223342895508,
+    "rho": -9487.391108466552,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -96095.13282775879,
+    "rho": -95134.18149848121,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|6.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 562252.0446777344,
+    "rho": 567874.5651255117,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 328.0341625213623,
+    "rho": 331.3145051465759,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -107.03125,
+    "rho": -105.9609365,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -776.318359375,
+    "rho": -768.55517478125,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|6.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 135.8846202492714,
+    "rho": 137.2434674517641,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -778.0933380126953,
+    "rho": -770.3124036325684,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8593.75,
+    "rho": -8507.812499,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "2|6.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -433.75349044799805,
+    "rho": -429.41595454351807,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4441.003799438477,
+    "rho": -4396.5937604440915,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -44218.59264373779,
+    "rho": -43776.406716300415,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|1.5|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 156.55998140573502,
+    "rho": 158.12558221979236,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -831.1877727508545,
+    "rho": -822.875894023346,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -8316.070556640625,
+    "rho": -8232.909850074218,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "3|1.5|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -444.09265518188477,
+    "rho": -439.6517276300659,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4634.238719940186,
+    "rho": -4587.896331740783,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -46786.68975830078,
+    "rho": -46318.82285971777,
+    "at_floor": false,
+    "proved": false
+   }
+  },
+  "3|1.5|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -1913.5013818740845,
+    "rho": -1894.3663670553435,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -19992.505311965942,
+    "rho": -19792.580257846283,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -200910.28213500977,
+    "rho": -198901.17931265966,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|3.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 201.03901624679565,
+    "rho": 203.0494074092636,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -292.0431613922119,
+    "rho": -289.1227287782898,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -2830.322265625,
+    "rho": -2802.01904196875,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|3.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 437377.4528503418,
+    "rho": 441751.2273798452,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 4.951842129230499,
+    "rho": 5.001361550522804,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -2021.7328071594238,
+    "rho": -2001.5154780878295,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -20052.490234375,
+    "rho": -19851.96533103125,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|3.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 892415.0466918945,
+    "rho": 901339.1971598135,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -983.465576171875,
+    "rho": -973.6309194101563,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -9826.664924621582,
+    "rho": -9728.398274375366,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -98254.6329498291,
+    "rho": -97272.08661933082,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|6.0|7.5": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 305.17578125,
+    "rho": 308.2275400625,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -77.01582908630371,
+    "rho": -76.24566979544068,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -656.049394607544,
+    "rho": -649.4888996614685,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|6.0|15.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "optimal",
+    "rho_solver": 992471.6949462891,
+    "rho": 1002396.411896752,
+    "at_floor": false,
+    "proved": false
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": 126.21376663446426,
+    "rho": 127.4759053008089,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -901.5625,
+    "rho": -892.546874,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -7714.564800262451,
+    "rho": -7637.419151259826,
+    "at_floor": false,
+    "proved": true
+   }
+  },
+  "3|6.0|30.0": {
+   "0.01": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "0.1": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "10000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "100000.0": {
+    "status": "infeasible even at rho = 1e+06"
+   },
+   "1000000.0": {
+    "status": "optimal",
+    "rho_solver": -432.2261333465576,
+    "rho": -427.90387101309204,
+    "at_floor": false,
+    "proved": false
+   },
+   "10000000.0": {
+    "status": "optimal",
+    "rho_solver": -4512.912750244141,
+    "rho": -4467.783621741699,
+    "at_floor": false,
+    "proved": true
+   },
+   "100000000.0": {
+    "status": "optimal",
+    "rho_solver": -45084.238052368164,
+    "rho": -44633.39567084448,
+    "at_floor": false,
+    "proved": true
+   }
+  }
+ },
+ "seconds": 338.10953521728516
+}

@@ -157,7 +157,18 @@ def rho_net(Z, sigma):
 
 if __name__ == "__main__":
     t0 = time.time()
-    cert = json.load(open(HERE / "certify_fleet.json")); scr = json.load(open(HERE / "screen.json"))
+    import itertools, screen as scrmod
+    cert = json.load(open(HERE / "certify_fleet.json"))
+    adm_ = [scrmod.admitted(i) for i in range(n)]
+    fleet_ok_map = {}
+    if (HERE / "screen.json").exists():
+        for c in json.load(open(HERE / "screen.json"))["combos"]:
+            fleet_ok_map[(tuple(c["H"]), tuple(c["D"]))] = c["fleet_ok"]
+    combos_ = []
+    for t in itertools.product(*[range(len(a)) for a in adm_]):
+        H_ = [adm_[i][t[i]]["H"] for i in range(n)]; D_ = [adm_[i][t[i]]["D"] for i in range(n)]
+        combos_.append(dict(H=H_, D=D_, fleet_ok=fleet_ok_map.get((tuple(H_), tuple(D_)))))
+    scr = dict(admitted=adm_, combos=combos_)
     proved = [r for r in cert["box_sweep"] if r["ok"] and r["P0"] == 1.0]
     out = dict(sigmas=SIGMAS)
     if not proved:

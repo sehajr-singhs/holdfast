@@ -104,6 +104,17 @@ for name in ("screen.json", "screen_weak.json"):
         rp = np.array(rat_prom); rs = np.array(rat_solo)
         w(f"Sampled combos with a simulated fleet CCT ({len(smp)}): fleet CCT over the worst sag / guards' joint promise: median {np.median(rp):.2f}, min {rp.min():.2f}, max {rp.max():.2f}. Fleet CCT / smallest solo CCT of its members, per fault ({len(rs)} pairs): median {np.median(rs):.2f}, min {rs.min():.2f}, max {rs.max():.2f}.")
         w("")
+    uni = [c for c in smp if len(set(zip(c["H"], c["D"]))) == 1]
+    if uni:
+        w("Same setting on all four inverters (simulated CCT in ms, worst member alone vs fleet):")
+        w("")
+        w("| H | D | cell CCTs [ms] | guards' joint promise [ms] | sag 0.05: alone / fleet | sag 0.3: alone / fleet | sag 0.5: alone / fleet | fleet rides t_req |")
+        w("|---|---|---|---|---|---|---|---|")
+        for c in uni:
+            al = {f: min(solo[(i, c["H"][i], c["D"][i])][f] for i in range(len(c["H"]))) for f in S["faults"][:3]}
+            w(f"| {c['H'][0]:g} | {c['D'][0]:g} | {', '.join(f'{1000 * x:.0f}' for x in c['cell_cct'])} | {1000 * c['t_promise']:.0f} | "
+              + " | ".join(f"{1000 * al[f]:.0f} / {1000 * c['fleet_sim_cct'][f]:.0f}" for f in S["faults"][:3]) + f" | {'yes' if c['fleet_ok'] else 'no'} |")
+        w("")
     fails = [c for c in S["combos"] if not c["fleet_ok"]]
     fails.sort(key=lambda c: c["fleet_sim_cct"] is None)
     if fails:
@@ -137,18 +148,57 @@ else:
     LC = json.load(open(fp))
     w(f"Box: dd = {LC['box']['dd']} rad, dv = {LC['box']['dv']} pu (the largest proved fleet box). Local condition per inverter: dS_i/dt + beta S_i <= -y_i^T u_i + rho_i |y_i|^2 + sigma |u_i|^2 (u = PCC voltage deviation, y = current deviation), S_i inside the local box. Network condition: sym(Zr) - diag(rho_i) - sigma Zr^T Zr positive definite. Smallest rho found by bisection on LMI feasibility; proved = interval check passed.")
     w("")
-    w("| sigma | network allows rho up to | inverter settings with a feasible local LMI | proved | smallest required rho among them |")
+    w("| sigma | network allows rho up to | settings with a feasible local LMI | proved in interval arithmetic | required rho among proved (min to max) |")
     w("|---|---|---|---|---|")
     for s_ in LC["sigmas"]:
         recs = [v[str(s_)] for v in LC["local"].values()]
         feas = [r for r in recs if "rho" in r]; prv = [r for r in feas if r.get("proved")]
-        w(f"| {s_:g} | {LC['rho_net'][str(s_)]:.4g} | {len(feas)} of {len(recs)} | {len(prv)} | {min(r['rho'] for r in feas):.4g} |" if feas else f"| {s_:g} | {LC['rho_net'][str(s_)]:.4g} | 0 of {len(recs)} | 0 | - |")
+        rng_ = f"{min(r['rho'] for r in prv):.4g} to {max(r['rho'] for r in prv):.4g}" if prv else "-"
+        w(f"| {s_:g} | {LC['rho_net'][str(s_)]:.4g} | {len(feas)} of {len(recs)} | {len(prv)} | {rng_} |")
     w("")
+    feas_s = [s_ for s_ in LC["sigmas"] if any("rho" in v[str(s_)] for v in LC["local"].values())]
+    if feas_s:
+        w(f"The solver finds no local storage for sigma below {feas_s[0]:g}. Reason, from the LMI structure: the PCC voltage enters the filter state at rate 1/tau, and each storage has to be at least box-sized, so a voltage deviation can raise the storage quickly; only a large credit sigma |u|^2 covers that. The network pays that credit back as -sigma Zr^T Zr, so its allowance for rho goes negative at the same rate:")
+        w("")
+        for s_ in LC["sigmas"]:
+            prv = [v[str(s_)] for v in LC["local"].values() if v[str(s_)].get("proved")]
+            if prv:
+                mx = max(r["rho"] for r in prv)
+                w(f"- sigma {s_:g}: largest proved required rho {mx:.4g}, network allows {LC['rho_net'][str(s_)]:.4g}, ratio {LC['rho_net'][str(s_)] / mx:.3g}.")
+        w("")
     w(f"Combos where the local condition proves a fleet certificate: {LC['n_local_condition_holds']} of {LC['n_combos']}.")
     w("")
     mono = LC.get("monolithic_vs_local_sample", [])
     if mono:
         w(f"Monolithic LMI on the same box, {len(mono)} sampled combos: proved for {sum(m['monolithic_proved'] for m in mono)}; local condition holds for {sum(m['local_condition_holds'] for m in mono)} of them.")
         w("")
+fp = HERE / "remedy_scr.json"
+if fp.exists():
+    RS = json.load(open(fp))
+    w("## Does a fleet-aware SCR fix the local guard? (`remedy_scr.py`)")
+    w("")
+    w("If each guard used SCR_eff_i = 1 / |sum_j Z_ij| (the impedance it sees when every inverter injects the same current) instead of the planning SCR:")
+    w("")
+    w("| network | planning SCR | fleet-aware SCR | admitted settings per inverter | admitted combos | of those, fleet fails | combos that actually pass the screen |")
+    w("|---|---|---|---|---|---|---|")
+    for net, r in RS.items():
+        w(f"| {net} | {', '.join(f'{x:.2f}' for x in r['scr_planning'])} | {', '.join(f'{x:.2f}' for x in r['scr_eff'])} | {', '.join(str(x) for x in r['admitted_per_inverter'])} | {r['admitted_combos']} | {r['admitted_combos_fleet_fail']} | {r['screen_combos_fleet_ok']} of {r['screen_combos']} |")
+    w("")
+    cg = json.load(open(HERE.parent / "cells.json"))
+    for net, r in RS.items():
+        if r["admitted_combos"] == 0:
+            w(f"`{net}`: the fleet-aware SCR snaps to {', '.join('below the grid' if x is None else str(x) for x in r['scr_eff_snapped'])} (cell grid starts at {cg['SCR'][0]}), so nothing is admitted at t_req. Safe, but it also rejects the {r['screen_combos_fleet_ok']} combos that ride through in simulation.")
+        else:
+            w(f"`{net}`: {r['admitted_combos']} combos admitted, {r['admitted_combos_fleet_fail']} of them fail as a fleet.")
+    w("")
+
+w("## Limits")
+w("")
+w(f"- Phasor (RMS) model, P0 = 1.0 pu on every inverter, one feeder topology with two grid-tie strengths. Not EMT. The fleet model adds a {1000 * ce['base']['tau']:.0f} ms voltage filter that the single-inverter model does not have (checked above: with one inverter the two models' simulated CCTs differ by at most {1000 * sc['max_abs_diff_s']:.0f} ms).")
+w("- The fleet certificate's fault-on trajectory is a float RK4 integration, not a validated enclosure. The sector bounds and the LMI are proved in interval arithmetic; the vertex test is a float eigenvalue computation on 2,000 sampled vertices (one unstable vertex is enough to rule a box out).")
+w("- Solver failures in the box sweep are reported as such. They are not proofs that no certificate exists.")
+w("- The screen uses cell centres only, not every (H, D) inside a cell, and one required time t_req. Ride-through in simulation means no angle deviation above pi and all deviations below 0.3 rad over the last second of the run. Fleet CCTs are simulated on a sample of combos, not all.")
+w("- The solo control is the planning view: the other inverters are disconnected. A guard that measured SCR online with the others running would see something in between.")
+w("- The local passivity search is a bisection on solver feasibility. Where the solver says infeasible that is not a proof.")
 (ROOT / "RESULT_FLEET.md").write_text("\n".join(L) + "\n")
 print("\n".join(L))
