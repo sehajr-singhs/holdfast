@@ -1,0 +1,53 @@
+{
+ "point_scr": {
+  "samples": 1000,
+  "all_proved": true,
+  "faults_simulated": 3000,
+  "slipped": 0,
+  "median_proved_cct_ms": 39.799999445676804,
+  "scr_min": 1.502510659682351,
+  "scr_max": 833.0371690005418,
+  "bracket_violations": 0
+ },
+ "scr_interval": {
+  "samples": 300,
+  "proved": 284,
+  "rejected_below_table": 16,
+  "faults_simulated": 4260,
+  "slipped": 0,
+  "median_proved_cct_ms": 42.1999990940094,
+  "bracket_violations": 0
+ },
+ "derate": {
+  "any_HD": {
+   "requests": 300,
+   "proved": 255,
+   "derated_below_1": 173,
+   "p_max_median": 0.8999999761581421,
+   "p_max_min": 0.550000011920929,
+   "faults_simulated": 2295,
+   "slipped": 0,
+   "bracket_violations": 0
+  },
+  "fixed_HD": {
+   "requests": 300,
+   "proved": 185,
+   "derated_below_1": 132,
+   "p_max_median": 0.8500000238418579,
+   "p_max_min": 0.550000011920929,
+   "faults_simulated": 1665,
+   "slipped": 0,
+   "bracket_violations": 0
+  }
+ },
+ "p0_table": {
+  "samples": 1000,
+  "faults_simulated": 3000,
+  "slipped": 0,
+  "median_proved_cct_ms": 55.2,
+  "bracket_violations": 0
+ },
+ "total_faults_simulated": 14220,
+ "total_slipped": 0,
+ "seconds": 319.3878002166748
+}
