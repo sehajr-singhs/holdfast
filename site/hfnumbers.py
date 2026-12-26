@@ -61,6 +61,12 @@ def load():
     m = tru >= 0.05
     p("envTightMedianFifty", f2(np.median(r[m])), s); p("envTightMin", f2(r[m].min()), s); p("envTightMax", f2(r[m].max()), s)
 
+    # ---------- model constants (verify/model.py source)
+    ms_ = (ROOT / "verify/model.py").read_text(encoding="utf-8")
+    for key, name in [("modelXv", "XV"), ("modelR", "R"), ("modelImax", "IMAX"), ("modelE", "E")]:
+        p(key, re.search(rf"^{name}\s*=\s*([0-9.]+)", ms_, re.M).group(1), "verify/model.py")
+    p("modelHz", f0(float(re.search(r"^W0\s*=\s*2 \* np\.pi \* ([0-9.]+)", ms_, re.M).group(1))), "verify/model.py")
+
     # ---------- 2-D cells (verify/cells.json, bench/cell_soundness.json)
     s = "verify/cells.json"; c = _j(s)
     ec = np.array(c["env_cell"], float); co = np.array(c["corner"], float)
@@ -205,6 +211,9 @@ def load():
     p("silPlantKhz", f0(kplant / 1000), "adapters/openibr/sil/sil_host.c")
     p("silStepUs", f0(1e6 * sup / kplant), "adapters/openibr/sil/sil_host.c")
     p("silCtrlKhz", f0(kplant / dll / 1000), "adapters/openibr/sil/sil_host.c")
+    hdr = (ROOT / "adapters/openibr/sil/sil_est.h").read_text(encoding="utf-8")
+    p("estKappa", re.search(r"#define SIL_EST_KAPPA\s+([0-9.]+)", hdr).group(1), "adapters/openibr/sil/sil_est.h")
+    p("oibNP", len(oe["P"]), "adapters/openibr/envelope_openibr.json"); p("oibNVF", len(oe["VF"]), "adapters/openibr/envelope_openibr.json")
     run0 = _j("adapters/openibr/sil/sil_closed.json")["runs"][0]
     p("silAdcBits", run0["adc_bits"], "adapters/openibr/sil/sil_closed.json")
     p("silDelay", run0["delay_samples"], "adapters/openibr/sil/sil_closed.json")

@@ -1,0 +1,13 @@
+\begin{center}\small
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lrrr}
+\toprule
+\textbf{policy} & \textbf{sites failing a required sag} & \textbf{no certified setting} & \textbf{mean H} \\
+\midrule
+fixed & 1 of 5 & 0 & 4.00 s \\
+test-list rule & 2 of 5 & 0 & 0.60 s \\
+learned MLP, unchecked & 1 of 5 & 0 & 0.50 s \\
+learned MLP + guard & 0 of 5 & 1 & 1.88 s \\
+\bottomrule
+\end{tabular}}
+\\[2pt]{\scriptsize\color{ink3} source: \texttt{bench/benchmark\_learned.json}}
+\end{center}
